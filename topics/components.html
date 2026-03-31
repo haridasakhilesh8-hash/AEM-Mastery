@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Components | AEM Launchpad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="lesson-page">
+  <div class="page-shell">
+    <header class="lesson-hero">
+      <nav class="topbar"><a class="brand" href="../index.html">AEM Launchpad</a><div class="topbar-links"><a href="../index.html#topics">All Topics</a><a href="templates-and-editable-templates.html">Previous</a></div></nav>
+      <div class="lesson-card">
+        <p class="eyebrow">Frontend</p>
+        <h1>Components</h1>
+        <p class="hero-text">Components are reusable content blocks that authors add to pages, and they form the heart of most AEM site development.</p>
+        <ul class="lesson-meta"><li>Focus: reusable building blocks</li><li>Keywords: resource type, dialog, HTL</li><li>Goal: build your first custom component</li></ul>
+      </div>
+    </header>
+    <main class="section lesson-grid">
+      <article class="lesson-block">
+        <h2>Typical component parts</h2>
+        <ul>
+          <li>Dialog for author input.</li>
+          <li>HTL file for rendering.</li>
+          <li>Sling Model for Java-backed logic when needed.</li>
+          <li>Clientlibs for CSS and JavaScript.</li>
+        </ul>
+        <h3>Design principle</h3>
+        <p>Good components are reusable, author-friendly, and narrowly focused on one job.</p>
+      </article>
+      <article class="lesson-block">
+        <h2>Practice first</h2>
+        <ol>
+          <li>Create a text-image teaser component.</li>
+          <li>Add a title, description, and image dialog.</li>
+          <li>Render content through HTL.</li>
+          <li>Apply CSS through clientlibs.</li>
+        </ol>
+        <h3>Common mistake</h3>
+        <p>Creating one giant component for many use cases instead of composing pages from smaller reusable components.</p>
+      </article>
+    </main>
+    <section class="section lesson-nav"><a class="button button-secondary" href="templates-and-editable-templates.html">Previous lesson</a><a class="button button-primary" href="dialogs.html">Next lesson</a></section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dialogs | AEM Launchpad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="lesson-page">
+  <div class="page-shell">
+    <header class="lesson-hero">
+      <nav class="topbar"><a class="brand" href="../index.html">AEM Launchpad</a><div class="topbar-links"><a href="../index.html#topics">All Topics</a><a href="components.html">Previous</a></div></nav>
+      <div class="lesson-card">
+        <p class="eyebrow">Frontend</p>
+        <h1>Dialogs</h1>
+        <p class="hero-text">Dialogs define the authoring form for a component, which means they directly shape the content editing experience.</p>
+        <ul class="lesson-meta"><li>Focus: author input</li><li>Keywords: Granite UI, fields, validation</li><li>Goal: design useful author forms</li></ul>
+      </div>
+    </header>
+    <main class="section lesson-grid">
+      <article class="lesson-block">
+        <h2>What a dialog should do</h2>
+        <ul>
+          <li>Collect only the content fields authors actually need.</li>
+          <li>Use clear labels and defaults.</li>
+          <li>Guide authors with validation and sensible constraints.</li>
+        </ul>
+        <h3>Typical fields</h3>
+        <p>Text, path browser, checkbox, select, multifield, rich text, and file reference are very common in AEM projects.</p>
+      </article>
+      <article class="lesson-block">
+        <h2>Practice first</h2>
+        <ol>
+          <li>Create a dialog with title, description, CTA text, and link.</li>
+          <li>Add validation to required fields.</li>
+          <li>Render those values safely in HTL.</li>
+        </ol>
+        <h3>Common mistake</h3>
+        <p>Building complex dialogs that expose too many options, which makes authoring hard and creates inconsistent content.</p>
+      </article>
+    </main>
+    <section class="section lesson-nav"><a class="button button-secondary" href="components.html">Previous lesson</a><a class="button button-primary" href="htl-sightly.html">Next lesson</a></section>
+  </div>
+</body>
+</html>

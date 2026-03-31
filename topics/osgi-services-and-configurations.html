@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSGi Services And Configurations | AEM Launchpad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="lesson-page">
+  <div class="page-shell">
+    <header class="lesson-hero">
+      <nav class="topbar"><a class="brand" href="../index.html">AEM Launchpad</a><div class="topbar-links"><a href="../index.html#topics">All Topics</a><a href="sling-models.html">Previous</a></div></nav>
+      <div class="lesson-card">
+        <p class="eyebrow">Backend</p>
+        <h1>OSGi Services And Configurations</h1>
+        <p class="hero-text">OSGi lets AEM run modular Java services and environment-aware configurations, which is central to real-world enterprise development.</p>
+        <ul class="lesson-meta"><li>Focus: modular backend logic</li><li>Keywords: services, configs, run modes</li><li>Goal: build reusable backend code</li></ul>
+      </div>
+    </header>
+    <main class="section lesson-grid">
+      <article class="lesson-block">
+        <h2>What belongs in a service</h2>
+        <ul>
+          <li>Reusable business logic shared across components or servlets.</li>
+          <li>External integrations and utility behavior.</li>
+          <li>Operations that should not live inside models or templates.</li>
+        </ul>
+        <h3>Configurations</h3>
+        <p>Use OSGi configuration to change values per environment without changing Java code, such as API endpoints, feature toggles, and limits.</p>
+      </article>
+      <article class="lesson-block">
+        <h2>Practice first</h2>
+        <ol>
+          <li>Create a simple greeting or utility service.</li>
+          <li>Inject it into a Sling Model.</li>
+          <li>Add a configuration property and vary it by environment.</li>
+        </ol>
+        <h3>Common mistake</h3>
+        <p>Hardcoding environment-specific values directly in code instead of externalizing them into configuration.</p>
+      </article>
+    </main>
+    <section class="section lesson-nav"><a class="button button-secondary" href="sling-models.html">Previous lesson</a><a class="button button-primary" href="servlets-schedulers-and-events.html">Next lesson</a></section>
+  </div>
+</body>
+</html>

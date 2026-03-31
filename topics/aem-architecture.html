@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AEM Architecture | AEM Launchpad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="lesson-page">
+  <div class="page-shell">
+    <header class="lesson-hero">
+      <nav class="topbar">
+        <a class="brand" href="../index.html">AEM Launchpad</a>
+        <div class="topbar-links"><a href="../index.html#topics">All Topics</a><a href="what-is-aem.html">Previous</a></div>
+      </nav>
+      <div class="lesson-card">
+        <p class="eyebrow">Foundation</p>
+        <h1>AEM Architecture</h1>
+        <p class="hero-text">AEM stands on three important pillars: JCR for content storage, Sling for request-to-resource resolution, and OSGi for modular Java services.</p>
+        <ul class="lesson-meta"><li>Focus: platform internals</li><li>Keywords: Sling, JCR, OSGi</li><li>Goal: understand the stack</li></ul>
+      </div>
+    </header>
+    <main class="section lesson-grid">
+      <article class="lesson-block">
+        <h2>Core building blocks</h2>
+        <ul>
+          <li><strong>JCR/Oak:</strong> stores content as nodes and properties.</li>
+          <li><strong>Sling:</strong> maps requests to resources, scripts, and models.</li>
+          <li><strong>OSGi:</strong> runs configurable Java services in modules.</li>
+        </ul>
+        <h3>Why this matters</h3>
+        <p>Most beginner confusion happens because these systems are working together behind every page render.</p>
+      </article>
+      <article class="lesson-block">
+        <h2>Mental model</h2>
+        <ol>
+          <li>A request enters AEM.</li>
+          <li>Sling resolves the resource and script.</li>
+          <li>The content comes from the repository.</li>
+          <li>Optional Java logic runs through Sling Models or OSGi services.</li>
+          <li>HTL renders the final response.</li>
+        </ol>
+        <h3>Common mistake</h3>
+        <p>Learning HTL or components without understanding where their data comes from and how the request resolves.</p>
+      </article>
+    </main>
+    <section class="section lesson-nav">
+      <a class="button button-secondary" href="what-is-aem.html">Previous lesson</a>
+      <a class="button button-primary" href="author-and-publish.html">Next lesson</a>
+    </section>
+  </div>
+</body>
+</html>

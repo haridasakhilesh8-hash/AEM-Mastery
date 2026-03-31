@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Author And Publish | AEM Launchpad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="lesson-page">
+  <div class="page-shell">
+    <header class="lesson-hero">
+      <nav class="topbar"><a class="brand" href="../index.html">AEM Launchpad</a><div class="topbar-links"><a href="../index.html#topics">All Topics</a><a href="aem-architecture.html">Previous</a></div></nav>
+      <div class="lesson-card">
+        <p class="eyebrow">Foundation</p>
+        <h1>Author And Publish</h1>
+        <p class="hero-text">AEM separates content creation from content delivery. Authors work in Author; website visitors access Publish.</p>
+        <ul class="lesson-meta"><li>Focus: environments</li><li>Keywords: replication, activation</li><li>Goal: understand content flow</li></ul>
+      </div>
+    </header>
+    <main class="section lesson-grid">
+      <article class="lesson-block">
+        <h2>Author</h2>
+        <ul>
+          <li>Used by editors, marketers, and administrators.</li>
+          <li>Contains authoring tools, review flows, and preview capabilities.</li>
+          <li>Usually not directly exposed to public traffic.</li>
+        </ul>
+        <h3>Publish</h3>
+        <p>Publish serves approved content to end users and is optimized for delivery, scale, and security.</p>
+      </article>
+      <article class="lesson-block">
+        <h2>What beginners should know</h2>
+        <ol>
+          <li>Content changes are not visible publicly until published.</li>
+          <li>Code deployment and content publishing are different concerns.</li>
+          <li>Dispatcher usually sits in front of Publish, not Author.</li>
+        </ol>
+        <h3>Common mistake</h3>
+        <p>Testing only on Author and assuming Publish behaves exactly the same. Caching, permissions, and replication can change outcomes.</p>
+      </article>
+    </main>
+    <section class="section lesson-nav"><a class="button button-secondary" href="aem-architecture.html">Previous lesson</a><a class="button button-primary" href="repository-and-node-structure.html">Next lesson</a></section>
+  </div>
+</body>
+</html>

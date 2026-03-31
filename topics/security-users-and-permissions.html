@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security, Users, And Permissions | AEM Launchpad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="lesson-page">
+  <div class="page-shell">
+    <header class="lesson-hero">
+      <nav class="topbar"><a class="brand" href="../index.html">AEM Launchpad</a><div class="topbar-links"><a href="../index.html#topics">All Topics</a><a href="dispatcher.html">Previous</a></div></nav>
+      <div class="lesson-card">
+        <p class="eyebrow">Delivery</p>
+        <h1>Security, Users, And Permissions</h1>
+        <p class="hero-text">AEM security is based on users, groups, ACLs, and safe separation of roles across authoring and delivery environments.</p>
+        <ul class="lesson-meta"><li>Focus: access control</li><li>Keywords: ACL, groups, least privilege</li><li>Goal: secure content and operations</li></ul>
+      </div>
+    </header>
+    <main class="section lesson-grid">
+      <article class="lesson-block">
+        <h2>Principles to remember</h2>
+        <ul>
+          <li>Assign permissions to groups, not individual users, whenever possible.</li>
+          <li>Use least privilege to reduce risk.</li>
+          <li>Different teams need different levels of access in Author and Publish.</li>
+        </ul>
+        <h3>Security areas</h3>
+        <p>Content access, console access, DAM access, replication rights, package access, and administrative privileges all need deliberate control.</p>
+      </article>
+      <article class="lesson-block">
+        <h2>Practice first</h2>
+        <ol>
+          <li>Create a group for content authors.</li>
+          <li>Grant access only to the required site area.</li>
+          <li>Review inherited permissions before testing with a sample user.</li>
+        </ol>
+        <h3>Common mistake</h3>
+        <p>Giving broad admin permissions to speed up onboarding, then forgetting to remove them later.</p>
+      </article>
+    </main>
+    <section class="section lesson-nav"><a class="button button-secondary" href="dispatcher.html">Previous lesson</a><a class="button button-primary" href="packages-deployment-and-environments.html">Next lesson</a></section>
+  </div>
+</body>
+</html>

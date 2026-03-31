@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workflows | AEM Launchpad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="lesson-page">
+  <div class="page-shell">
+    <header class="lesson-hero">
+      <nav class="topbar"><a class="brand" href="../index.html">AEM Launchpad</a><div class="topbar-links"><a href="../index.html#topics">All Topics</a><a href="servlets-schedulers-and-events.html">Previous</a></div></nav>
+      <div class="lesson-card">
+        <p class="eyebrow">Backend</p>
+        <h1>Workflows</h1>
+        <p class="hero-text">Workflows automate repeatable business processes like approval, review, asset processing, and publishing.</p>
+        <ul class="lesson-meta"><li>Focus: process automation</li><li>Keywords: model, step, launcher</li><li>Goal: understand flow-based automation</li></ul>
+      </div>
+    </header>
+    <main class="section lesson-grid">
+      <article class="lesson-block">
+        <h2>Workflow basics</h2>
+        <ul>
+          <li>A workflow model defines the sequence of steps.</li>
+          <li>The payload is the content or asset being processed.</li>
+          <li>Launchers can start workflows automatically on repository events.</li>
+        </ul>
+        <h3>Common use cases</h3>
+        <p>Approval chains, custom review flows, asset enrichment, metadata updates, and governance-heavy publishing processes.</p>
+      </article>
+      <article class="lesson-block">
+        <h2>Practice first</h2>
+        <ol>
+          <li>Inspect a built-in workflow model.</li>
+          <li>Create a simple approval workflow.</li>
+          <li>Understand where custom process steps fit in Java.</li>
+        </ol>
+        <h3>Common mistake</h3>
+        <p>Using workflows for every automation need. Some problems are better solved with services, eventing, or deployment-time processes.</p>
+      </article>
+    </main>
+    <section class="section lesson-nav"><a class="button button-secondary" href="servlets-schedulers-and-events.html">Previous lesson</a><a class="button button-primary" href="dispatcher.html">Next lesson</a></section>
+  </div>
+</body>
+</html>

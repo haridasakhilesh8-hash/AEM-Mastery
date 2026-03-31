@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTL (Sightly) | AEM Launchpad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="lesson-page">
+  <div class="page-shell">
+    <header class="lesson-hero">
+      <nav class="topbar"><a class="brand" href="../index.html">AEM Launchpad</a><div class="topbar-links"><a href="../index.html#topics">All Topics</a><a href="dialogs.html">Previous</a></div></nav>
+      <div class="lesson-card">
+        <p class="eyebrow">Frontend</p>
+        <h1>HTL (Sightly)</h1>
+        <p class="hero-text">HTL is AEM's templating language for rendering content safely, cleanly, and in a way that separates presentation from Java logic.</p>
+        <ul class="lesson-meta"><li>Focus: rendering</li><li>Keywords: expressions, conditions, loops</li><li>Goal: build safe component markup</li></ul>
+      </div>
+    </header>
+    <main class="section lesson-grid">
+      <article class="lesson-block">
+        <h2>What HTL is good at</h2>
+        <ul>
+          <li>Printing values from properties or models.</li>
+          <li>Conditionally showing markup.</li>
+          <li>Looping through lists.</li>
+          <li>Escaping output safely by default.</li>
+        </ul>
+        <h3>Best practice</h3>
+        <p>Keep business logic out of HTL. Use Sling Models or services for anything beyond simple presentation concerns.</p>
+      </article>
+      <article class="lesson-block">
+        <h2>Practice first</h2>
+        <ol>
+          <li>Render a title and description from authored properties.</li>
+          <li>Use a conditional block for optional CTA rendering.</li>
+          <li>Loop through a multifield list.</li>
+        </ol>
+        <h3>Common mistake</h3>
+        <p>Trying to do too much inside the template and making HTL hard to read, test, and maintain.</p>
+      </article>
+    </main>
+    <section class="section lesson-nav"><a class="button button-secondary" href="dialogs.html">Previous lesson</a><a class="button button-primary" href="client-libraries.html">Next lesson</a></section>
+  </div>
+</body>
+</html>

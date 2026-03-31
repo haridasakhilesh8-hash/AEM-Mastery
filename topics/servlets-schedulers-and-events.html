@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servlets, Schedulers, And Event Handling | AEM Launchpad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body class="lesson-page">
+  <div class="page-shell">
+    <header class="lesson-hero">
+      <nav class="topbar"><a class="brand" href="../index.html">AEM Launchpad</a><div class="topbar-links"><a href="../index.html#topics">All Topics</a><a href="osgi-services-and-configurations.html">Previous</a></div></nav>
+      <div class="lesson-card">
+        <p class="eyebrow">Backend</p>
+        <h1>Servlets, Schedulers, And Event Handling</h1>
+        <p class="hero-text">These features let AEM projects expose custom endpoints, run background jobs, and react to repository changes.</p>
+        <ul class="lesson-meta"><li>Focus: backend execution patterns</li><li>Keywords: servlet, scheduler, listener</li><li>Goal: choose the right extension point</li></ul>
+      </div>
+    </header>
+    <main class="section lesson-grid">
+      <article class="lesson-block">
+        <h2>When to use each one</h2>
+        <ul>
+          <li><strong>Servlet:</strong> when you need a custom request/response endpoint.</li>
+          <li><strong>Scheduler:</strong> when a job must run on a schedule.</li>
+          <li><strong>Event handling:</strong> when behavior should react to content or system changes.</li>
+        </ul>
+        <h3>Architecture note</h3>
+        <p>Use them carefully. Background processes and listeners can create performance or cluster coordination problems when misused.</p>
+      </article>
+      <article class="lesson-block">
+        <h2>Practice first</h2>
+        <ol>
+          <li>Create a simple GET servlet returning JSON.</li>
+          <li>Build a scheduler that writes a log entry.</li>
+          <li>Read about cluster-safe design before building production jobs.</li>
+        </ol>
+        <h3>Common mistake</h3>
+        <p>Using a scheduler for work that should happen on request or on workflow, or forgetting that jobs may run on multiple nodes.</p>
+      </article>
+    </main>
+    <section class="section lesson-nav"><a class="button button-secondary" href="osgi-services-and-configurations.html">Previous lesson</a><a class="button button-primary" href="workflows.html">Next lesson</a></section>
+  </div>
+</body>
+</html>
