@@ -1,0 +1,224 @@
+{
+  "order": 7,
+  "id": "dam",
+  "title": "DAM",
+  "description": "How DAM looks in production AEM work: asset governance, metadata discipline, rendition strategy, and the troubleshooting steps teams take when uploaded assets do not behave correctly across channels.",
+  "beginnerExplanation": [
+    "On a real AEM program, DAM is much more than a folder full of images. It becomes the shared source for campaign assets, product media, brand files, PDFs, and sometimes downstream syndication. That means folder structure, metadata, permissions, and rendition rules all matter operationally, not just cosmetically.",
+    "The teams that get value from AEM Assets are usually the ones that treat it as governed content, not just storage. They define naming conventions, metadata expectations, review flows, and how website teams should consume assets instead of uploading duplicates in random places.",
+    "When DAM problems happen, they are often not simply asset upload issues. They are usually workflow, metadata, permissions, rendition, or delivery issues that show up later on websites and campaigns."
+  ],
+  "keyConcepts": [
+    {
+      "title": "Assets and Folders",
+      "description": "Assets are usually organized under /content/dam in a folder structure that reflects business or content needs."
+    },
+    {
+      "title": "Metadata",
+      "description": "Metadata stores information such as title, tags, ownership, and license details so assets are easier to find and govern."
+    },
+    {
+      "title": "Renditions",
+      "description": "Renditions are alternate versions of an asset, such as thumbnails or resized images for different delivery contexts."
+    },
+    {
+      "title": "Asset Workflows",
+      "description": "AEM can process assets automatically after upload, including metadata extraction and rendition generation."
+    },
+    {
+      "title": "Cross-Channel Reuse",
+      "description": "A well-managed asset can be reused across websites, email, apps, and other channels without duplicating files everywhere."
+    }
+  ],
+  "realWorldExamples": [
+    {
+      "title": "Commerce team managing product imagery for multiple channels",
+      "scenario": "One product photo set is used on the website, in email, and in partner exports. DAM stores the master file, generated renditions, and metadata so each channel can use the same governed source asset.",
+      "takeaway": "This is the practical value of DAM: controlled reuse instead of duplicated files scattered across teams."
+    },
+    {
+      "title": "Rights-managed campaign assets",
+      "scenario": "A brand team tracks license windows and usage rules on hero images so expired campaign photography is not accidentally reused in a new region.",
+      "takeaway": "Metadata is not just search convenience. It can reduce legal and brand risk."
+    },
+    {
+      "title": "Large upload pipeline for seasonal content",
+      "scenario": "A creative agency delivers hundreds of assets for a product launch, and AEM generates thumbnails, web renditions, and metadata extraction automatically rather than forcing manual processing.",
+      "takeaway": "DAM becomes valuable when it reduces repetitive operational work at scale."
+    }
+  ],
+  "codeSnippets": [
+    {
+      "title": "Reading asset metadata and a rendition",
+      "language": "java",
+      "code": "Resource assetResource = resourceResolver.getResource(\"/content/dam/site/banner.jpg\");\nAsset asset = assetResource.adaptTo(Asset.class);\n\nString title = asset.getMetadataValue(\"dc:title\");\nRendition thumbnail = asset.getRendition(\"cq5dam.thumbnail.319.319.png\");\n\nif (thumbnail != null) {\n  String renditionPath = thumbnail.getPath();\n}",
+      "explanation": "This example shows two common DAM tasks: reading metadata and locating a generated rendition."
+    }
+  ],
+  "interviewQuestions": [
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is DAM in AEM?",
+      "answer": "DAM stands for Digital Asset Management. In AEM, it is used to store, organize, process, and deliver files such as images, videos, documents, and other media assets.",
+      "explanation": "This is the most basic AEM Assets question and should be answered clearly."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What kinds of content are usually managed in AEM DAM?",
+      "answer": "Teams commonly manage images, PDFs, videos, logos, campaign files, and supporting metadata in AEM DAM. The platform is designed to act as a central media repository for digital channels.",
+      "explanation": "Interviewers ask this to see if you understand DAM as an enterprise content hub."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What are renditions in AEM Assets?",
+      "answer": "Renditions are alternate versions of an asset, such as thumbnails or resized images. They allow one source file to support different delivery needs without manual recreation.",
+      "explanation": "Renditions are one of the most commonly asked DAM concepts."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is asset metadata?",
+      "answer": "Asset metadata is structured information stored with the asset, such as title, tags, owner, copyright, or description. It helps teams search, govern, and reuse assets more effectively.",
+      "explanation": "A strong answer connects metadata to usability and governance."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "Where are assets usually stored in AEM?",
+      "answer": "Assets are usually stored under the /content/dam path in the repository. Folder structures are often organized by brand, region, campaign, or content type.",
+      "explanation": "This checks practical familiarity with repository structure."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "Why is metadata important in a DAM implementation?",
+      "answer": "Metadata makes assets easier to search, filter, govern, and reuse across teams. Without good metadata, a DAM often becomes a large storage location that is hard to navigate effectively.",
+      "explanation": "This question tests whether you understand DAM as more than file storage."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is the role of asset workflows in AEM?",
+      "answer": "Asset workflows automate tasks such as rendition generation, metadata extraction, and post-upload processing. They help teams handle high volumes of files consistently.",
+      "explanation": "This shows you know that DAM often includes automation, not just manual uploads."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is the difference between an asset and a Content Fragment?",
+      "answer": "An asset is typically a binary file such as an image or PDF, while a Content Fragment is structured content that can be reused across channels and APIs. Both live in AEM but solve different problems.",
+      "explanation": "This is a realistic cross-topic question, especially in modern AEM interviews."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "How do renditions help frontend delivery?",
+      "answer": "Renditions let the site use the most appropriate asset version for a given context, such as thumbnails for listings or smaller images for mobile. This improves both performance and consistency.",
+      "explanation": "Mentioning performance helps this answer stand out."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is a metadata schema in AEM Assets?",
+      "answer": "A metadata schema defines which metadata fields are shown or required for asset types or folders. It helps standardize how business users describe and manage assets.",
+      "explanation": "This is a practical DAM governance question."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "What makes a DAM implementation hard to scale well?",
+      "answer": "Scaling becomes difficult when folder structure is chaotic, metadata is inconsistent, duplicate assets grow unchecked, and workflows are not designed for volume. Governance is as important as storage capacity.",
+      "explanation": "Senior answers should mention process and governance, not only technology."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "How would you think about duplicate assets in AEM?",
+      "answer": "I would define ownership and upload rules, improve metadata and search, and decide when near-duplicate files should be merged or archived. Duplicate assets are often a governance problem before they are a technical problem.",
+      "explanation": "This reflects real-world DAM pain in large organizations."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "A team uploads very large campaign images and complains the site feels slow. What would you look at?",
+      "answer": "I would review rendition strategy, image optimization, frontend usage of the asset, and whether the site is serving the right version for each device. I would also check if authors are bypassing the expected asset pipeline.",
+      "explanation": "This is a common scenario because asset choices strongly affect performance."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "Editors cannot find the correct brand logo in DAM because there are too many similar files. How would you improve the setup?",
+      "answer": "I would improve metadata standards, folder organization, naming conventions, and archive rules for outdated assets. I would also review how authors search so the DAM structure matches real usage patterns.",
+      "explanation": "This is a realistic operations question for DAM-heavy programs."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "A new metadata requirement applies to all product images across regions. How would you approach it?",
+      "answer": "I would review the existing metadata schema, update required fields carefully, and plan how old assets will be backfilled or governed. I would also align the rollout with teams that upload assets daily.",
+      "explanation": "This shows that data model changes in DAM affect people and process as well as configuration."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "An asset workflow becomes slow when many files are uploaded during a campaign launch. What would you review?",
+      "answer": "I would identify which workflow steps are expensive, check whether processing can be reduced or split, and see if synchronous work can be moved to a more scalable pattern. I would also review whether all generated outputs are truly needed.",
+      "explanation": "This tests scale thinking for asset-heavy programs."
+    }
+  ],
+  "debuggingScenarios": [
+    {
+      "title": "Expected rendition is missing or outdated",
+      "symptom": "The asset exists, but the website or authoring UI does not show the rendition the team expects.",
+      "checks": [
+        "Check the asset workflow history to confirm rendition generation actually ran.",
+        "Inspect the asset node and rendition names instead of assuming the frontend requested the correct file.",
+        "Review whether a reprocessing step is needed after metadata or binary replacement."
+      ],
+      "resolution": "Rendition issues are usually workflow or processing issues, so validate DAM processing before changing website code."
+    },
+    {
+      "title": "Metadata extraction or tags are not showing up",
+      "symptom": "Authors upload files, but search and filters stay unreliable because key metadata fields remain empty.",
+      "checks": [
+        "Confirm the metadata schema and workflow rules target the correct folder path and asset type.",
+        "Check whether extraction ran and whether the source file actually contains expected metadata.",
+        "Review permissions if users can upload assets but not update metadata fields."
+      ],
+      "resolution": "Good DAM debugging starts with schema and workflow validation, not with search tuning."
+    },
+    {
+      "title": "Asset URL works in DAM but breaks on the public site",
+      "symptom": "Authors can see the asset in AEM, but website delivery fails or shows the wrong version.",
+      "checks": [
+        "Check publish replication for the asset and any dependent renditions.",
+        "Review Dispatcher or CDN caching and allowed asset paths.",
+        "Verify the website points to the correct asset path and rendition rather than an outdated or author-only URL."
+      ],
+      "resolution": "Delivery issues usually sit between DAM state, publish replication, and cache layers rather than in asset upload itself."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "title": "Using DAM like an unmanaged shared drive",
+      "mistake": "Teams dump files into folders without metadata discipline, naming conventions, or ownership rules.",
+      "impact": "Search quality drops and duplicate or outdated assets start appearing in live content.",
+      "betterApproach": "Define folder conventions, metadata requirements, and governance early so DAM stays usable as volume grows."
+    },
+    {
+      "title": "Serving original binaries when optimized renditions should be used",
+      "mistake": "Pages reference the source file directly because it is the quickest path during development.",
+      "impact": "Performance suffers and teams lose control over consistent delivery formats.",
+      "betterApproach": "Use the rendition strategy intentionally and make sure website components request the correct asset representation."
+    },
+    {
+      "title": "Ignoring asset lifecycle and rights information",
+      "mistake": "Assets remain technically available long after they should have been retired or restricted.",
+      "impact": "Brand and legal teams lose trust in the DAM because outdated or unlicensed assets keep resurfacing.",
+      "betterApproach": "Treat metadata as operational truth, especially for ownership, expiration, licensing, and approval state."
+    }
+  ]
+}

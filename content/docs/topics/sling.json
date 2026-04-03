@@ -1,0 +1,224 @@
+{
+  "order": 2,
+  "id": "sling",
+  "title": "Sling",
+  "description": "How Sling shows up in real AEM work: request resolution, resource types, adaptation, servlet design, and the debugging steps engineers use when the wrong script or endpoint gets picked up.",
+  "beginnerExplanation": [
+    "On a live AEM project, Sling is the part that decides what a request really means. It maps the incoming URL to a resource, inspects the resource type, then picks the script, servlet, or model exporter that should answer. If you understand that flow, many AEM bugs become much easier to reason about.",
+    "This matters because AEM is not built around traditional controller URLs alone. The same content path can render HTML for the website, JSON for an integration, or a special selector-based view for author tooling. That flexibility is powerful, but it also means resolution mistakes are common when teams do not stay disciplined.",
+    "Senior AEM engineers usually think in terms of resources and resolution first. When something is broken, they ask which resource resolved, which resource type was selected, which selector or extension was used, and which handler won."
+  ],
+  "keyConcepts": [
+    {
+      "title": "Resource Resolution",
+      "description": "Sling resolves a request path to a repository resource first, then decides how to process it."
+    },
+    {
+      "title": "Resource Types",
+      "description": "A resource type links content to the component or logic that should render it."
+    },
+    {
+      "title": "Selectors and Extensions",
+      "description": "Selectors add request meaning such as export modes, while extensions usually describe response format like html or json."
+    },
+    {
+      "title": "Servlets and Scripts",
+      "description": "Sling can route requests to HTL scripts, servlets, or other renderers depending on how the resource is configured."
+    },
+    {
+      "title": "Adaptation",
+      "description": "Resources and requests can be adapted into richer Java objects such as Sling Models."
+    }
+  ],
+  "realWorldExamples": [
+    {
+      "title": "Resource type servlet for component-owned form submission",
+      "scenario": "A form component on several pages posts to one servlet registered by resource type instead of a random global path. That keeps the request contract close to the component and avoids fragile URL coupling.",
+      "takeaway": "This is a good example of using Sling the way AEM expects instead of fighting the framework."
+    },
+    {
+      "title": "JSON view for a page or content block",
+      "scenario": "A mobile team needs structured content for a small app feature, so the same repository resource is exposed through a selector and JSON extension rather than duplicating content in another system.",
+      "takeaway": "The value of Sling is that one resource can support multiple consumers if the design stays clean."
+    },
+    {
+      "title": "Extending a Core Component with resource super type",
+      "scenario": "A team extends the Core Teaser rather than rebuilding teaser logic from scratch. The custom component keeps the base behavior but layers on brand-specific styling and a few dialog fields.",
+      "takeaway": "This is the kind of reuse pattern that separates maintainable AEM projects from expensive ones."
+    }
+  ],
+  "codeSnippets": [
+    {
+      "title": "Resource type servlet example",
+      "language": "java",
+      "code": "@Component(service = Servlet.class)\n@SlingServletResourceTypes(\n    resourceTypes = \"company/components/forms/contact\",\n    methods = \"POST\",\n    extensions = \"json\"\n)\npublic class ContactFormServlet extends SlingAllMethodsServlet {\n  @Override\n  protected void doPost(SlingHttpServletRequest request, SlingHttpServletResponse response)\n      throws IOException {\n    response.setContentType(\"application/json\");\n    response.getWriter().write(\"{\\\"status\\\":\\\"ok\\\"}\");\n  }\n}",
+      "explanation": "This servlet is registered against a resource type instead of a plain URL path. That fits the resource-oriented style of Sling."
+    }
+  ],
+  "interviewQuestions": [
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is Apache Sling in the context of AEM?",
+      "answer": "Apache Sling is the resource-oriented web framework used by AEM to resolve requests and render content. It connects repository resources to scripts, servlets, and component logic.",
+      "explanation": "This is a foundational question because Sling is central to how AEM works."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is a resource in Sling?",
+      "answer": "A resource is Sling's representation of content or data addressed by a path. It is often backed by a JCR node but treated through Sling as a resource with properties and a resource type.",
+      "explanation": "The idea of resources is more important in Sling than thinking only in terms of pages."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is sling:resourceType?",
+      "answer": "sling:resourceType tells Sling which component or script should handle rendering or processing for a resource. It is one of the key links between content and implementation.",
+      "explanation": "AEM components rely heavily on resource types, so this question comes up often."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What are selectors in a Sling URL?",
+      "answer": "Selectors are optional parts of the URL placed before the extension, such as page.print.html or page.model.json. They help choose a specific view or behavior for the same resource.",
+      "explanation": "A good answer includes where selectors appear in the URL."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is the difference between a resource and a page in AEM?",
+      "answer": "A page is a specific content type built on top of the repository, while a resource is a more general Sling concept that can represent many kinds of content or data. Every page can be treated as resources, but not every resource is a page.",
+      "explanation": "This checks whether you understand Sling's broader abstraction."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "How does Sling resolve a request?",
+      "answer": "Sling resolves the URL path to a resource, then checks the resource type, selectors, extension, and method to decide which script or servlet should respond. The selected renderer then returns the output.",
+      "explanation": "A concise step-by-step explanation is usually what interviewers want here."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is the difference between a path-based servlet and a resource type servlet?",
+      "answer": "A path-based servlet is bound to a fixed URL path, while a resource type servlet is bound to the content type being requested. Resource type servlets are usually preferred in AEM because they align better with Sling's resource-driven model.",
+      "explanation": "Mentioning the architectural preference makes the answer stronger."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is ResourceResolver in AEM?",
+      "answer": "ResourceResolver is the API used to access and navigate resources in Sling and AEM. It helps retrieve resources by path, search for content, and adapt resources into other objects.",
+      "explanation": "This is a practical API question that often appears in coding rounds."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What does adaptTo mean in Sling?",
+      "answer": "adaptTo is a way to convert one object into another supported type, such as turning a resource into a Sling Model or an asset. It is a core part of Sling's flexible programming model.",
+      "explanation": "It is good to mention real examples like Resource to Sling Model or Resource to Asset."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is sling:resourceSuperType used for?",
+      "answer": "sling:resourceSuperType lets one component inherit behavior and scripts from another component. It is commonly used when extending Core Components or reusing a base component structure.",
+      "explanation": "This is important for component reuse and extension patterns."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "How would you explain the role of Sling Models in a Sling-based architecture?",
+      "answer": "Sling Models provide a clean way to adapt resources or requests into Java objects prepared for rendering. They help move logic out of HTL and keep the view layer simpler.",
+      "explanation": "This answer connects Sling concepts to maintainable component development."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "What problems can happen if ResourceResolvers are not closed properly?",
+      "answer": "Unclosed ResourceResolvers can cause resource leaks and eventually hurt system stability or exhaust repository sessions. This is why service-level resolvers should usually be handled in try-with-resources blocks.",
+      "explanation": "Interviewers ask this to see if you understand lifecycle and cleanup, not just API usage."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "You need to expose a small JSON response for a component-specific feature. How would you design it in AEM?",
+      "answer": "I would usually prefer a resource type servlet or a model exporter so the endpoint stays close to the content model. I would also define only the fields needed, secure the endpoint, and consider cache behavior.",
+      "explanation": "This is a common design interview question because it tests both Sling thinking and API judgment."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "A component should render HTML for the page but also provide JSON for a frontend integration. How can Sling help?",
+      "answer": "The same resource can support different output formats by using selectors and extensions, such as normal HTML and a JSON representation. This lets one content source support multiple delivery needs.",
+      "explanation": "A strong answer shows that Sling can expose multiple views of the same resource."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "A request is returning 404 even though the content path exists in the repository. What would you investigate?",
+      "answer": "I would check whether the content is present on the correct environment, whether the path resolves to the expected resource, and whether Dispatcher or servlet mappings are affecting the request. I would also verify permissions and the selected extension or selector.",
+      "explanation": "Good troubleshooting answers mention both repository state and request resolution behavior."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "A resource type servlet is not being called, and another handler seems to be taking over. What would you check?",
+      "answer": "I would inspect the resource type, selectors, extension, HTTP method, and whether another servlet or script has higher precedence for the same request pattern. I would also confirm the resource actually resolves to the intended component.",
+      "explanation": "This is realistic because servlet resolution issues are common in complex AEM projects."
+    }
+  ],
+  "debuggingScenarios": [
+    {
+      "title": "Resource type servlet is never called",
+      "symptom": "The endpoint exists, but Sling keeps routing the request somewhere else or returns 404.",
+      "checks": [
+        "Confirm the resource really resolves to the expected sling:resourceType.",
+        "Check the HTTP method, selectors, and extension because one mismatch can change the resolver result.",
+        "Look for another servlet or script with higher precedence for the same request pattern."
+      ],
+      "resolution": "The fix is usually not in the business logic. It is in request resolution data: resource type, method, extension, selector, or resolver precedence."
+    },
+    {
+      "title": "adaptTo returns null in a Sling Model flow",
+      "symptom": "The HTL or service code tries to adapt a resource or request, but the model does not come back.",
+      "checks": [
+        "Validate the model annotations, especially the correct adaptable type and injection strategy.",
+        "Check whether the resource has the expected resource type and properties.",
+        "Review the logs for model registration or injection failures instead of assuming the repository is empty."
+      ],
+      "resolution": "Teams with good Sling debugging habits treat null adaptations as a registration or mapping issue first, not immediately as a content problem."
+    },
+    {
+      "title": "Existing content path still returns 404",
+      "symptom": "The node is present in the repository, but the browser gets a 404 for the expected URL.",
+      "checks": [
+        "Check resolver mappings, vanity URLs, selectors, and whether the extension is correct.",
+        "Confirm the request is reaching the environment that actually contains the content.",
+        "Review Dispatcher rules because request filtering can mimic an application-level 404."
+      ],
+      "resolution": "Path existence alone is not enough. You need to debug full Sling resolution and the delivery path in front of AEM."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "title": "Using path-based servlets for feature logic by default",
+      "mistake": "Developers register arbitrary servlet paths because it feels familiar from other frameworks.",
+      "impact": "The feature becomes harder to reason about in AEM and drifts away from the resource-driven content model.",
+      "betterApproach": "Prefer resource type servlets or model exporters when the behavior belongs to a content-driven component or resource."
+    },
+    {
+      "title": "Putting too much logic in HTL",
+      "mistake": "Templates start doing conditional branching and content preparation that should live in Java models or services.",
+      "impact": "Rendering becomes harder to test, harder to debug, and more fragile when content changes.",
+      "betterApproach": "Keep HTL focused on rendering. Move preparation logic into Sling Models or services where it is easier to reuse and verify."
+    },
+    {
+      "title": "Leaking ResourceResolvers",
+      "mistake": "A service opens a resolver and never closes it because the happy path worked during local testing.",
+      "impact": "Repository sessions accumulate and stability problems appear later under load.",
+      "betterApproach": "Use try-with-resources for service resolvers and treat resolver lifecycle as part of production hygiene."
+    }
+  ]
+}

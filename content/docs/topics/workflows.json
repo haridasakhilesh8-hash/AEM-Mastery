@@ -1,0 +1,224 @@
+{
+  "order": 6,
+  "id": "workflows",
+  "title": "Workflows",
+  "description": "How workflows behave on real AEM programs: content approval, asset processing, automation tradeoffs, and the support patterns teams deal with when launchers misfire or work items pile up in inboxes.",
+  "beginnerExplanation": [
+    "On enterprise AEM projects, workflows are usually less about drawing boxes in a model editor and more about controlling business process. Content may need review, legal approval, asset enrichment, translation handoff, or notifications before it is ready for the public site.",
+    "That is why workflow design needs both technical and operational thinking. A technically correct model can still be a bad workflow if it creates too many inbox tasks, launches too often, or hides failures in custom process steps that nobody monitors.",
+    "The practical interview angle is to talk about when a workflow helps, when it becomes too heavy, and how you keep it reliable when authors and business users depend on it every day."
+  ],
+  "keyConcepts": [
+    {
+      "title": "Workflow Models",
+      "description": "A model defines the sequence of steps that a workflow will execute."
+    },
+    {
+      "title": "Workflow Launchers",
+      "description": "Launchers automatically start workflows when content changes happen under selected paths."
+    },
+    {
+      "title": "Inbox Tasks",
+      "description": "Human participants can receive approval or review tasks inside the AEM inbox."
+    },
+    {
+      "title": "Custom Process Steps",
+      "description": "Developers can add their own Java logic into workflow steps to meet business-specific needs."
+    },
+    {
+      "title": "Operational Consistency",
+      "description": "Workflows ensure important tasks happen the same way every time instead of depending on manual memory."
+    }
+  ],
+  "realWorldExamples": [
+    {
+      "title": "Legal and brand approval before campaign publishing",
+      "scenario": "Marketing finishes a landing page, but legal and brand reviewers must sign off before activation. The workflow creates clear participant tasks instead of relying on email chains and memory.",
+      "takeaway": "Workflows add value when they make ownership and stage transitions visible."
+    },
+    {
+      "title": "Automatic DAM processing on asset upload",
+      "scenario": "When a new image set lands in DAM, a workflow generates renditions, applies metadata rules, and notifies downstream teams that the asset is ready for website use.",
+      "takeaway": "This is a classic case where automation removes repetitive operational work."
+    },
+    {
+      "title": "Translation kickoff from content changes",
+      "scenario": "A regional site update triggers a workflow that packages content for translation and assigns review back to local market owners once translations return.",
+      "takeaway": "This shows workflows as coordination tools, not just code hooks."
+    }
+  ],
+  "codeSnippets": [
+    {
+      "title": "Custom workflow process step",
+      "language": "java",
+      "code": "@Component(\n    service = WorkflowProcess.class,\n    property = {\"process.label=Validate Page Title\"}\n)\npublic class ValidatePageTitleProcess implements WorkflowProcess {\n  @Override\n  public void execute(WorkItem item, WorkflowSession session, MetaDataMap args)\n      throws WorkflowException {\n    String payloadPath = item.getWorkflowData().getPayload().toString();\n    if (payloadPath == null || payloadPath.isEmpty()) {\n      throw new WorkflowException(\"Payload path is missing\");\n    }\n  }\n}",
+      "explanation": "Custom process steps let you add business-specific logic such as validation, enrichment, or integration into a workflow."
+    }
+  ],
+  "interviewQuestions": [
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is a workflow in AEM?",
+      "answer": "A workflow in AEM is an automated or semi-automated sequence of steps used to process content or assets. It can include both system steps and human approval tasks.",
+      "explanation": "This is the standard introduction question for AEM workflows."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is a workflow model?",
+      "answer": "A workflow model defines the steps, participants, and logic used by a workflow. It acts like the blueprint for how the process should run.",
+      "explanation": "This is a good baseline question to distinguish workflow structure from execution."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is a workflow launcher?",
+      "answer": "A workflow launcher automatically starts a workflow when a repository event occurs, such as creating or updating content under a selected path.",
+      "explanation": "Launchers are commonly asked because they connect repository events to automation."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is a participant step in a workflow?",
+      "answer": "A participant step assigns a task to a user or group so a person can review, approve, or reject something. It introduces human action into the workflow process.",
+      "explanation": "This question checks whether you understand that workflows are not only backend automation."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is a process step in a workflow?",
+      "answer": "A process step runs backend logic as part of the workflow, such as validation, metadata updates, or integration calls. It is usually implemented in Java.",
+      "explanation": "This is often asked together with participant steps."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is workflow payload in AEM?",
+      "answer": "The payload is the main item the workflow is acting on, often a content path or asset path. Workflow steps usually read the payload to know what to process.",
+      "explanation": "This is a practical detail used in debugging and custom workflow development."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "Why do organizations use workflows in AEM?",
+      "answer": "They use workflows to automate repeated tasks, enforce approval processes, and make content operations consistent. This reduces manual errors and gives teams better visibility into business processes.",
+      "explanation": "A good answer should connect workflows to business value, not just technical automation."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "When would you create a custom workflow step?",
+      "answer": "You create a custom workflow step when standard workflow actions are not enough, such as when you need special validation, external API integration, or custom metadata processing.",
+      "explanation": "This tests whether you understand extension points in AEM workflows."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is the role of the AEM inbox in workflows?",
+      "answer": "The AEM inbox shows tasks assigned to users, including approval and review work created by workflows. It gives business users a place to see what actions they need to take.",
+      "explanation": "This answer shows awareness of the author-side workflow experience."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is metadata map in workflow development?",
+      "answer": "MetaDataMap is used to pass configuration or parameters into a workflow step. It helps custom steps read values defined in the workflow model.",
+      "explanation": "This is a practical implementation question often seen in developer interviews."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "What makes a workflow design unhealthy in a large AEM program?",
+      "answer": "A workflow design becomes unhealthy when it is too slow, too complex, tightly coupled to business exceptions, or difficult for authors to understand. Over-automation without clear ownership can create more friction than value.",
+      "explanation": "Senior interviewers often want you to talk about maintainability and usability, not only features."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "What kinds of problems can happen if workflow launchers are configured too broadly?",
+      "answer": "Broad launchers can trigger too often, create unnecessary load, and start workflows for content that does not actually need processing. This can affect both performance and operational clarity.",
+      "explanation": "This shows you understand that automation has scaling and maintenance costs."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "A page should require legal approval before publish. How would you design that in AEM?",
+      "answer": "I would create a workflow model with author review and legal approval participant steps, then connect publishing to that controlled process. I would also make the approval status visible to authors so they know where the content stands.",
+      "explanation": "This is a common business-process design question in AEM interviews."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "A workflow is not starting when content is updated. What would you check?",
+      "answer": "I would check the workflow launcher conditions, the target path, the event type, and whether the content change actually matches the launcher configuration. I would also review logs to confirm whether the launcher fired.",
+      "explanation": "This is a realistic troubleshooting scenario for platform teams."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "A custom workflow step works for a few items but becomes slow when hundreds of assets are uploaded. How would you respond?",
+      "answer": "I would review whether the step is doing too much work synchronously, whether batching or asynchronous processing is needed, and whether expensive repository or external calls can be reduced. I would also profile the most expensive operations instead of guessing.",
+      "explanation": "This question tests how you think about scale, not just correctness."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "Authors complain that a workflow is confusing and slows publishing. What would you improve first?",
+      "answer": "I would review whether every step is truly necessary, clarify task labels and ownership, and reduce avoidable manual approvals. A workflow should support governance without becoming process theater.",
+      "explanation": "This is important because good AEM solutions must work for users, not only satisfy technical rules."
+    }
+  ],
+  "debuggingScenarios": [
+    {
+      "title": "Workflow launcher fires far more often than expected",
+      "symptom": "A content edit triggers multiple workflow instances or starts on content paths that should have been ignored.",
+      "checks": [
+        "Review launcher path conditions, event types, and exclusions carefully.",
+        "Check whether the workflow itself is writing back to the same content and retriggering the launcher.",
+        "Look at recent instances to see whether a content subtree is broader than the original design assumed."
+      ],
+      "resolution": "The fix is usually tighter launcher scope and idempotent workflow behavior, not more custom code."
+    },
+    {
+      "title": "Workflow gets stuck in participant or process steps",
+      "symptom": "Business users report items stuck in inboxes or a custom step appears to hang without useful feedback.",
+      "checks": [
+        "Inspect the workflow instance state and the exact step where progress stopped.",
+        "Check logs for custom process step exceptions or permission issues.",
+        "Confirm that assigned users or groups actually exist and can act on the task."
+      ],
+      "resolution": "Reliable workflows need observable failures. Good teams log step-level problems clearly so support can diagnose without guessing."
+    },
+    {
+      "title": "Assets upload but expected renditions or metadata never appear",
+      "symptom": "The DAM folder receives files, but downstream teams say processing looks incomplete.",
+      "checks": [
+        "Check whether the expected DAM workflow model executed for the asset path.",
+        "Review workflow history and logs for process-step failures or skipped branches.",
+        "Confirm the asset type and metadata rules match what the workflow was designed to handle."
+      ],
+      "resolution": "DAM workflow issues are often path, model, or step-configuration problems rather than upload failures."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "title": "Turning workflows into general-purpose batch engines",
+      "mistake": "Long-running or high-volume backend work gets pushed into workflows because the model editor is convenient.",
+      "impact": "Instances become slow, monitoring is weak, and business users end up waiting on machinery that should have run elsewhere.",
+      "betterApproach": "Use workflows for business process coordination and approval flow. Move heavy backend processing to services or jobs when appropriate."
+    },
+    {
+      "title": "Creating launchers with broad repository scope",
+      "mistake": "A launcher watches a large root path without careful exclusions.",
+      "impact": "Normal authoring activity starts too many workflow instances and creates operational noise.",
+      "betterApproach": "Keep launcher scope narrow and validate behavior on realistic content paths before rollout."
+    },
+    {
+      "title": "Ignoring cleanup and monitoring of workflow instances",
+      "mistake": "Old instances and failed items accumulate because the workflow technically works most of the time.",
+      "impact": "Supportability gets worse and diagnosing new issues becomes slower.",
+      "betterApproach": "Treat workflows like production features: monitor failures, review inbox load, and keep operational cleanup in place."
+    }
+  ]
+}

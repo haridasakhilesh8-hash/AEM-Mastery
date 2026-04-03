@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "title": "AEM Interview Questions and Answers",
+    "description": "A documentation-style React and Tailwind interface for browsing AEM interview topics, sample answers, and reusable frontend-friendly study notes."
+  },
+  "hero": {
+    "badge": "AEM Interview Guide",
+    "title": "AEM interview prep grounded in real project work.",
+    "description": "Review topic deep-dives, practical delivery patterns, and {totalQuestions} interview questions that sound like real AEM project conversations.",
+    "searchPlaceholder": "Search topics, debugging patterns, mistakes, or interview questions",
+    "clearSearchLabel": "Clear"
+  },
+  "stats": {
+    "topicsVisibleLabel": "Topics Visible",
+    "topicsVisibleDetail": "Updates with your current filter.",
+    "questionsLabel": "Interview Questions",
+    "questionsDetail": "Real questions across concept, depth, and scenario rounds.",
+    "questionsFilteredDetail": "Questions matching your current search.",
+    "experienceLabel": "Content Style",
+    "experienceValue": "Project-first",
+    "experienceDetail": "Built around delivery issues, debugging checks, and team habits."
+  },
+  "sidebar": {
+    "eyebrow": "Topics",
+    "title": "Interview domains",
+    "description": "Sticky navigation with active topic highlighting."
+  },
+  "emptyState": {
+    "eyebrow": "No topics found",
+    "title": "Try a different search.",
+    "description": "Search by topic name, concept, or question keyword like Sling, HTL, Dispatcher, or DAM."
+  },
+  "topicHero": {
+    "badge": "Active Topic",
+    "conceptsLabel": "Concepts",
+    "examplesLabel": "Examples",
+    "questionsLabel": "Questions"
+  },
+  "featureCards": {
+    "beginnerFriendly": {
+      "title": "Practical explanations",
+      "text": "Clear explanations that sound like project onboarding, not textbook notes."
+    },
+    "structuredConcepts": {
+      "title": "Debugging mindset",
+      "text": "Problem patterns and checks you would actually run on an AEM team."
+    },
+    "realInterviewPrep": {
+      "title": "Interview-ready prep",
+      "text": "Examples, tradeoffs, and scenario answers shaped like real interview rounds."
+    }
+  },
+  "sections": {
+    "beginnerExplanation": {
+      "title": "Practical Explanation",
+      "description": "Read this the way you would explain the topic to a teammate who just joined the project."
+    },
+    "keyConcepts": {
+      "title": "Key Concepts",
+      "description": "These are the ideas senior engineers usually expect you to use correctly in project discussions."
+    },
+    "realWorldExamples": {
+      "title": "Real-World Project Examples",
+      "description": "These examples are modeled on the kinds of delivery problems and stakeholder requests AEM teams see in production.",
+      "whyItMattersLabel": "Why it matters:"
+    },
+    "codeSnippets": {
+      "title": "Code Snippets",
+      "description": "Short examples that connect the concept to the kind of implementation detail interviewers often ask about."
+    },
+    "interviewQuestions": {
+      "title": "Interview Questions",
+      "description": "Use these to practice explaining the topic the way you would in real project-based interview rounds.",
+      "matchingDescription": "Showing {count} matching interview questions for this topic.",
+      "defaultDescription": "This topic includes {count} realistic questions across beginner, intermediate, advanced, and scenario-based interviews.",
+      "noQuestionMatchNotice": "No question text matched the current search in this topic, so all topic questions are still shown below.",
+      "answerLabel": "Answer",
+      "shortExplanationLabel": "Why interviewers ask it"
+    },
+    "debuggingScenarios": {
+      "title": "Debugging Scenarios",
+      "description": "Use these when you want to sound practical in interviews and systematic when something breaks in a live project.",
+      "symptomLabel": "What you usually see",
+      "checksLabel": "What to check",
+      "resolutionLabel": "How experienced teams usually fix it"
+    },
+    "commonMistakes": {
+      "title": "Common Developer Mistakes",
+      "description": "These are patterns that regularly create avoidable rework, unstable releases, or support noise on real AEM programs.",
+      "impactLabel": "What goes wrong",
+      "betterApproachLabel": "What works better"
+    }
+  }
+}

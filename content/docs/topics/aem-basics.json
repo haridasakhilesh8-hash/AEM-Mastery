@@ -1,0 +1,224 @@
+{
+  "order": 1,
+  "id": "aem-basics",
+  "title": "AEM Basics",
+  "description": "What AEM basics look like on a real delivery team: repository structure, environment separation, publishing flow, and the checks engineers make when content does not behave the way authors expect.",
+  "beginnerExplanation": [
+    "On a real AEM project, the first lesson is that author is not production. Authors save and preview content on author, but customers see publish behind Dispatcher and often a CDN. A large amount of AEM support work starts because someone validated only on author and assumed the job was done.",
+    "The content tree also matters much more than beginners expect. Teams usually keep site pages under paths like /content/brand/region, assets under /content/dam, and template or policy configuration under /conf. When those boundaries are sloppy, permissions, rollouts, replication, and migrations become painful very quickly.",
+    "So AEM basics are not just definitions. They are the operational habits that help you decide whether a problem is content, code, caching, permissions, deployment, or environment mismatch before you waste time debugging the wrong layer."
+  ],
+  "keyConcepts": [
+    {
+      "title": "Author and Publish",
+      "description": "The author environment is where internal teams create and manage content. The publish environment delivers approved content to site visitors."
+    },
+    {
+      "title": "JCR Repository",
+      "description": "AEM stores content in a Java Content Repository where content is saved as nodes and properties in a tree structure."
+    },
+    {
+      "title": "Pages, Templates, and Components",
+      "description": "Templates define page structure, components define reusable content blocks, and pages are the authored result created from those pieces."
+    },
+    {
+      "title": "Content Hierarchy",
+      "description": "AEM organizes data under paths like /content and /content/dam, which makes permissions, navigation, and maintenance easier."
+    },
+    {
+      "title": "Deployment Flow",
+      "description": "Code and configuration are usually promoted across environments in a controlled way so authoring and publishing stay reliable."
+    }
+  ],
+  "realWorldExamples": [
+    {
+      "title": "Global brand site with central platform ownership",
+      "scenario": "A central AEM team owns templates, components, and release pipelines, while regional marketing teams author pages under their own country paths. The platform team cares about consistency, and the regional teams care about speed and safe publishing.",
+      "takeaway": "This is where basics like page structure, permissions, template governance, and author versus publish separation become part of daily delivery work."
+    },
+    {
+      "title": "Campaign launch where content and code move on different timelines",
+      "scenario": "The code for a new hero component goes live through a pipeline on Tuesday, but campaign content is activated by authors on Thursday after legal approval. If the team does not understand the difference between deployment and publishing, release coordination gets messy fast.",
+      "takeaway": "Strong AEM developers know how to separate code readiness from content readiness and validate both."
+    },
+    {
+      "title": "Support ticket saying the page is live but customers still see old content",
+      "scenario": "The author checks the page on author and sees the new version, but publish is still serving an old cached response. The fix is not in the component code at all; it is in replication status and cache invalidation.",
+      "takeaway": "AEM basics become practical when you can explain which layer is actually serving the page."
+    }
+  ],
+  "codeSnippets": [
+    {
+      "title": "Simple page content structure",
+      "language": "text",
+      "code": "/content/company/en/home\n  /jcr:content\n    jcr:title = \"Home\"\n    sling:resourceType = \"company/components/page\"\n    /root\n      /hero\n        sling:resourceType = \"company/components/hero\"\n        title = \"Welcome\"",
+      "explanation": "This content tree shows how a page stores content in AEM. Each authored block points to a reusable component through sling:resourceType."
+    }
+  ],
+  "interviewQuestions": [
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is Adobe Experience Manager?",
+      "answer": "Adobe Experience Manager is an enterprise content management platform used to build websites, manage digital assets, and support structured publishing workflows. It helps authors, marketers, and developers work in one system.",
+      "explanation": "Interviewers ask this to check whether you understand AEM as a platform, not just a website builder."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is the difference between author and publish instances in AEM?",
+      "answer": "The author instance is used by internal users to create and review content, while the publish instance serves approved content to external visitors. This separation improves security, process control, and performance.",
+      "explanation": "This is one of the most common AEM interview questions because it explains the basic runtime model."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is the JCR repository in AEM?",
+      "answer": "JCR stands for Java Content Repository. It stores AEM content, configuration, and metadata as nodes and properties in a hierarchical structure.",
+      "explanation": "AEM is built around repository-driven content, so you should be comfortable explaining this clearly."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is CRXDE Lite used for?",
+      "answer": "CRXDE Lite is a browser-based tool used to inspect repository content, node structures, component files, and configuration inside AEM. Developers often use it for debugging and quick repository inspection.",
+      "explanation": "A concise answer should mention repository inspection and debugging, not just say it is an editor."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is replication or activation in AEM?",
+      "answer": "Replication, often called activation in older interview wording, is the process of moving approved content from author to publish. It makes content available to site visitors after editorial review.",
+      "explanation": "This question checks whether you understand how content moves between environments."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is the difference between a page, a template, and a component in AEM?",
+      "answer": "A page is the final authored content item, a template defines the page structure and allowed regions, and a component is a reusable building block placed inside the page. Together they create the authoring experience.",
+      "explanation": "A strong answer distinguishes content, structure, and reusable implementation."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is an editable template?",
+      "answer": "An editable template is a template that allows template authors to define structure, allowed components, and policies through the AEM UI. It reduces repeated development work and gives authors a controlled page-building framework.",
+      "explanation": "Mentioning structure and policies makes the answer more complete."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is Package Manager in AEM?",
+      "answer": "Package Manager is used to create, install, download, and manage packages that contain code, configuration, or content. It is commonly used for deployment, migration, and moving structured changes between environments.",
+      "explanation": "This checks whether you understand how content and code are transported across environments."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What are nodes and properties in AEM?",
+      "answer": "Nodes are the main content elements stored in the repository, and properties are the values stored on those nodes. For example, a page node can contain properties such as title, resource type, or last modified date.",
+      "explanation": "You should be able to explain repository structure in plain language."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is the difference between code deployment and content deployment in AEM?",
+      "answer": "Code deployment usually moves application logic, components, and configuration, while content deployment moves authored content or structured repository data. The two are related but should be managed carefully because they have different risks and ownership.",
+      "explanation": "Interviewers use this to see whether you understand that content and code are not the same thing in AEM."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "When would you use Content Fragments instead of normal pages?",
+      "answer": "Content Fragments are useful when content needs to be structured and reused across multiple channels, such as websites, apps, or headless APIs. Normal pages are better when the main goal is page rendering with layout and component composition.",
+      "explanation": "This answer shows that you understand content reuse beyond page authoring."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "What is the purpose of /content, /content/dam, and /conf in AEM?",
+      "answer": "The /content path usually stores site pages, /content/dam stores digital assets, and /conf stores editable template and configuration data. These paths separate major content responsibilities inside the repository.",
+      "explanation": "This is a practical structure question that often appears in hands-on interviews."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "An author says a page was published, but the changes are not visible on the live site. What would you check first?",
+      "answer": "I would first check whether the page is actually present and updated on the publish instance. Then I would check replication status, Dispatcher cache invalidation, and whether the request is hitting a stale cached version.",
+      "explanation": "A good answer shows that you think across author, publish, and cache layers instead of blaming one layer immediately."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "You are asked to migrate a static marketing site into AEM. How would you think about the work?",
+      "answer": "I would identify repeatable page patterns, map them to reusable templates and components, define the content structure, and separate assets from authored page data. After that I would plan content migration, author training, and publishing workflows.",
+      "explanation": "Interviewers want to hear a structured migration mindset, not just 'copy the HTML into AEM.'"
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "A team wants to restructure the content tree of a live AEM site. What risks would you call out?",
+      "answer": "I would call out broken internal links, changed permissions, replication issues, impact on navigation, and any code or integrations that depend on old paths. I would also plan redirects and test publishing behavior before rollout.",
+      "explanation": "This shows you understand that repository paths often affect many parts of the system."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "Content looks correct on author but is missing on one publish environment after deployment. How would you investigate?",
+      "answer": "I would compare content presence on author and the affected publish, verify replication or pipeline status, check package installation logs, and review any environment-specific filtering or cache behavior. I would also confirm the request is hitting the expected publish node.",
+      "explanation": "Strong answers mention both content transport and environment-specific behavior."
+    }
+  ],
+  "debuggingScenarios": [
+    {
+      "title": "Published page still shows old content",
+      "symptom": "The author says activation succeeded, but the live site still shows yesterday's version.",
+      "checks": [
+        "Verify the page and its referenced assets are present on publish, not just on author.",
+        "Check replication status and whether the correct path was activated.",
+        "Inspect Dispatcher or CDN cache behavior before assuming the component code is broken."
+      ],
+      "resolution": "Experienced teams confirm publish state first, then cache state, and only then look at rendering code. That order avoids long debugging sessions on the wrong environment."
+    },
+    {
+      "title": "Component appears on author but not on publish",
+      "symptom": "The page loads on publish, but one section is missing or renders as empty markup.",
+      "checks": [
+        "Confirm the component code package is installed on publish and the resource type exists there.",
+        "Check whether the content node has the expected properties after replication.",
+        "Review permissions, client library availability, and any publish-only request filtering."
+      ],
+      "resolution": "The usual fix is aligning content and code across environments, then validating cache and permissions. This is often a deployment mismatch, not a frontend bug."
+    },
+    {
+      "title": "Moved page breaks links and navigation",
+      "symptom": "A content restructure looked fine during author review, but menus, links, or redirects started failing after go-live.",
+      "checks": [
+        "Check whether internal links, vanity URLs, and navigation queries still point to the old path.",
+        "Review any integration, sitemap, or redirect rules that depended on the original location.",
+        "Confirm the move happened cleanly across author, publish, and cache layers."
+      ],
+      "resolution": "Content tree changes need path impact analysis before rollout. Mature teams treat moves like a release task, not a simple authoring action."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "title": "Validating only on author",
+      "mistake": "A developer or author confirms the page on author and assumes production is correct.",
+      "impact": "Issues on publish, Dispatcher, or CDN are missed until stakeholders raise a production bug.",
+      "betterApproach": "Always validate the full path: author, publish, and the cached public URL if the site uses Dispatcher or a CDN."
+    },
+    {
+      "title": "Mixing code, config, and content without a release plan",
+      "mistake": "Everything is bundled into one package with no clear ownership or rollout order.",
+      "impact": "Small changes become risky because a content fix may accidentally drag code or environment config along with it.",
+      "betterApproach": "Keep responsibilities clear. Know what is application code, what is environment configuration, and what is authored content."
+    },
+    {
+      "title": "Hardcoding content paths in implementation",
+      "mistake": "A component or service assumes one exact repository path because it worked during development.",
+      "impact": "Path changes, regional site rollouts, or content moves break functionality later.",
+      "betterApproach": "Use configuration, search roots, or adaptable content structures instead of burying brittle paths in code."
+    }
+  ]
+}

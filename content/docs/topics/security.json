@@ -1,0 +1,224 @@
+{
+  "order": 8,
+  "id": "security",
+  "title": "Security",
+  "description": "How security shows up in real AEM delivery: group-based access, service users, publish hardening, and the troubleshooting path when something works for admins but fails correctly for everyone else.",
+  "beginnerExplanation": [
+    "In AEM projects, security is not a separate phase that happens after features are done. It affects author permissions, publish exposure, service access, integration design, and even how developers debug. The most expensive security bugs often come from convenience decisions made early in implementation.",
+    "The practical rule is least privilege everywhere: users get only the authoring access they need, backend code uses service users instead of admin sessions, and public traffic reaches only the endpoints that are intentionally exposed through Dispatcher and authentication design.",
+    "When security issues appear, they often look like normal functional bugs at first. A component works for administrators but not for business users, an integration fails only in production, or a public endpoint is blocked because the delivery layer is doing its job."
+  ],
+  "keyConcepts": [
+    {
+      "title": "Users and Groups",
+      "description": "Permissions are usually assigned through groups so access is easier to manage and audit."
+    },
+    {
+      "title": "ACLs",
+      "description": "Access control lists define what actions are allowed on repository paths, such as read, modify, create, or delete."
+    },
+    {
+      "title": "Service Users",
+      "description": "Backend code should use dedicated service users instead of broad admin sessions whenever possible."
+    },
+    {
+      "title": "Authentication and Authorization",
+      "description": "Authentication confirms identity, while authorization controls what that identity can access."
+    },
+    {
+      "title": "Least Privilege",
+      "description": "Permissions should stay as narrow as possible so misuse or accidental damage is limited."
+    }
+  ],
+  "realWorldExamples": [
+    {
+      "title": "Regional author groups with strict path ownership",
+      "scenario": "US editors can create and publish under the US site tree, while EMEA editors manage only their own market paths. Brand governance is shared, but content permissions stay local.",
+      "takeaway": "Clear group design reduces accidental changes and makes audit conversations much easier."
+    },
+    {
+      "title": "Backend import service writing to one controlled content area",
+      "scenario": "An integration user updates only a small subtree where imported data belongs instead of getting broad write access across the repository.",
+      "takeaway": "This is what least privilege looks like in day-to-day implementation."
+    },
+    {
+      "title": "Publish hardening review before go-live",
+      "scenario": "The team closes unnecessary URLs through Dispatcher filters, confirms anonymous access only where intended, and validates that internal tools remain unreachable from the public internet.",
+      "takeaway": "AEM security always includes the delivery edge, not just repository ACLs."
+    }
+  ],
+  "codeSnippets": [
+    {
+      "title": "Using a service user",
+      "language": "java",
+      "code": "Map<String, Object> authInfo = new HashMap<>();\nauthInfo.put(ResourceResolverFactory.SUBSERVICE, \"product-data-writer\");\n\ntry (ResourceResolver resolver =\n    resourceResolverFactory.getServiceResourceResolver(authInfo)) {\n  Resource resource = resolver.getResource(\"/content/data/products\");\n  // Work only with paths allowed to this service user\n}",
+      "explanation": "This pattern uses a subservice backed by a service user, which is the safer approach for backend code in AEM."
+    }
+  ],
+  "interviewQuestions": [
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "How is access control handled in AEM?",
+      "answer": "Access control is handled through users, groups, and ACLs that define permissions on repository paths. Most teams manage permissions through groups rather than assigning them user by user.",
+      "explanation": "This is a core AEM security question that comes up very often."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is the difference between authentication and authorization in AEM?",
+      "answer": "Authentication confirms who the user is, while authorization controls what that user is allowed to access or change. Both are needed for secure content management.",
+      "explanation": "A short, correct distinction is usually enough here."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is an ACL in AEM?",
+      "answer": "An ACL, or access control list, defines permissions such as read, modify, create, or delete for a user or group on a specific repository path. It is one of the main ways AEM secures content access.",
+      "explanation": "This question checks practical security vocabulary."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "Why are groups preferred over assigning permissions directly to users?",
+      "answer": "Groups are easier to manage, audit, and maintain over time. When people join or leave teams, you can update group membership without rewriting permission rules everywhere.",
+      "explanation": "This shows that you understand sustainable access management."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is a service user in AEM?",
+      "answer": "A service user is a non-human account used by backend code to access repository content with controlled permissions. It is safer than using broad administrative access in application code.",
+      "explanation": "Service users are a very common AEM developer interview topic."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "Why should admin sessions be avoided in AEM code?",
+      "answer": "Admin sessions provide too much access and create unnecessary security risk. Service users are preferred because they follow the least-privilege model and make permissions easier to control.",
+      "explanation": "Mentioning least privilege is the strongest version of this answer."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What does least privilege mean in an AEM project?",
+      "answer": "It means users and services should receive only the permissions they actually need to do their jobs. This reduces the impact of mistakes, misuse, or compromised functionality.",
+      "explanation": "This principle is central to AEM security discussions."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "How does Dispatcher contribute to AEM security?",
+      "answer": "Dispatcher contributes by filtering requests before they reach publish, blocking unsafe paths, methods, and request patterns. It acts as part of the protective boundary around the delivery tier.",
+      "explanation": "A complete answer connects security to both repository permissions and web-tier filtering."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "Why is it risky to expose internal servlet paths carelessly?",
+      "answer": "Poorly exposed endpoints can reveal internal functionality or allow misuse if they are not properly secured and filtered. Public endpoints should be intentionally designed, validated, and protected.",
+      "explanation": "This question checks practical API exposure awareness."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "How would you secure content editing for different business teams?",
+      "answer": "I would organize content paths clearly, assign permissions through groups, and restrict each team to the parts of the repository they actually own. I would also review approval roles separately from editing roles.",
+      "explanation": "This is a common real-world governance question."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "What security risks can appear when backend services have broad repository access?",
+      "answer": "Broad access increases the risk of accidental content damage, privilege abuse, and larger blast radius if a service is compromised. It also makes auditing and troubleshooting much harder.",
+      "explanation": "This is a senior-level security design question."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "Why is security in AEM not limited to repository permissions alone?",
+      "answer": "AEM security also includes endpoint exposure, request filtering, authentication flow, service access, author permissions, and safe output rendering. Repository ACLs are important, but they are only one layer.",
+      "explanation": "This shows a broader security mindset beyond path permissions."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "A new author should only edit one country's site section. How would you configure access?",
+      "answer": "I would create or use a group for that team, assign permissions only to the relevant content path, and verify they do not inherit broader rights elsewhere. I would also test the author experience with a real account before rollout.",
+      "explanation": "This is a very common day-to-day AEM administration scenario."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "A developer created a servlet that works, but no one reviewed who can call it. What would you do?",
+      "answer": "I would review whether the endpoint should be public at all, add request validation and permission checks if needed, and ensure Dispatcher filters and authentication rules match the intended access level.",
+      "explanation": "This tests whether you think about secure exposure, not just functionality."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "A backend job needs to update content in one small repository area. How would you design the access?",
+      "answer": "I would create a dedicated service user mapped to a subservice with access only to the required paths. I would avoid admin-level sessions and keep the permissions as narrow as possible.",
+      "explanation": "This is a classic service-user design question in AEM interviews."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "An environment audit shows many users with broad permissions they no longer need. How would you respond?",
+      "answer": "I would review role ownership, move access to group-based assignments, remove unnecessary privileges, and document the intended permission model. Cleanup should be controlled and validated to avoid breaking editorial work.",
+      "explanation": "This shows you understand security maintenance as an ongoing operational responsibility."
+    }
+  ],
+  "debuggingScenarios": [
+    {
+      "title": "Feature works for admin but not for business users",
+      "symptom": "A component or workflow behaves correctly in developer testing but fails for authors or approvers.",
+      "checks": [
+        "Reproduce the issue with the real user group instead of an administrator account.",
+        "Check ACLs on the exact repository paths the feature reads or writes.",
+        "Review whether the code assumed admin-only privileges or bypassed service-user design."
+      ],
+      "resolution": "This class of bug is usually a permission model issue. Good teams test with realistic roles early, not only with elevated accounts."
+    },
+    {
+      "title": "Service user login suddenly fails in one environment",
+      "symptom": "A scheduled job or integration cannot obtain a service resolver after deployment.",
+      "checks": [
+        "Verify the service user mapping exists in the target environment.",
+        "Check the subservice name and whether the bundle configuration deployed as expected.",
+        "Confirm the service user still has the required path permissions after repository or environment changes."
+      ],
+      "resolution": "Service-user failures are often environment-configuration problems, so inspect mapping and permissions before changing Java code."
+    },
+    {
+      "title": "Public request gets blocked only in production",
+      "symptom": "An endpoint works in development but returns 403 or a blocked response on the live stack.",
+      "checks": [
+        "Check Dispatcher filter rules and any authentication or CSRF requirements in production.",
+        "Review whether the endpoint should actually be public or whether lower environments were too permissive.",
+        "Confirm request headers, method, and URL pattern match the allowlisted production contract."
+      ],
+      "resolution": "Production-only blocking often means the secure environment is behaving correctly and lower environments need to match its rules more closely."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "title": "Developing and testing only with administrator access",
+      "mistake": "Everything is validated with powerful accounts because it is faster in the short term.",
+      "impact": "Permission bugs appear late and are much harder to unwind once business users start testing.",
+      "betterApproach": "Use realistic groups and service users throughout development so access issues surface early."
+    },
+    {
+      "title": "Granting broad repository permissions to get things working",
+      "mistake": "Groups or service users receive more access than the feature truly requires.",
+      "impact": "The blast radius of mistakes grows and auditing becomes harder.",
+      "betterApproach": "Design permissions around specific paths and actions, then keep them as narrow as the use case allows."
+    },
+    {
+      "title": "Thinking repository ACLs are the whole security story",
+      "mistake": "The team secures author content paths but forgets public endpoint exposure, headers, and Dispatcher rules.",
+      "impact": "Sensitive paths may remain reachable even if internal roles look correct.",
+      "betterApproach": "Treat security as layered: repository access, service access, publish exposure, and operational configuration all matter."
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "order": 5,
+  "id": "dispatcher",
+  "title": "Dispatcher",
+  "description": "How Dispatcher behaves in real delivery environments: cache strategy, request filtering, invalidation, and the troubleshooting path when publish is correct but the public site still serves the wrong response.",
+  "beginnerExplanation": [
+    "On production AEM sites, Dispatcher is rarely optional background infrastructure. It is one of the main reasons the site stays fast and protected. Most public traffic should hit Dispatcher and only the requests that truly need AEM should reach publish.",
+    "That is why Dispatcher conversations are always about both performance and safety. Teams use it to cache pages and client libraries, deny unsafe URLs, shape allowed methods, and make sure publish instances are not exposed more than necessary.",
+    "The practical debugging rule is simple: when the public site looks wrong, never jump straight to AEM code. First decide whether the problem lives in publish rendering, Dispatcher cache state, filter rules, or a CDN sitting above Dispatcher."
+  ],
+  "keyConcepts": [
+    {
+      "title": "Caching",
+      "description": "Dispatcher stores responses so repeat requests can be served quickly without rendering the same content every time."
+    },
+    {
+      "title": "Invalidation",
+      "description": "When content changes, the related cache entries need to be removed or refreshed so users see the latest version."
+    },
+    {
+      "title": "Filters",
+      "description": "Dispatcher filters allow or deny requests and are a major part of protecting publish environments."
+    },
+    {
+      "title": "Virtual Hosts",
+      "description": "Multiple domains or site sections can be handled with different routing and cache behavior."
+    },
+    {
+      "title": "Cache-Friendly Design",
+      "description": "Personalization, heavy server-side logic, and poor invalidation strategy can reduce the benefits of caching."
+    }
+  ],
+  "realWorldExamples": [
+    {
+      "title": "High-traffic homepage during a seasonal campaign",
+      "scenario": "Thousands of visitors hit the same cached homepage during a launch window, while authors still publish last-minute copy changes. The team depends on clean invalidation rules so cached speed and fresh content can coexist.",
+      "takeaway": "This is why cache behavior is part of release planning, not an afterthought."
+    },
+    {
+      "title": "Public publish hardening through filters",
+      "scenario": "A security review finds several internal paths still reachable from the internet. The fix is not in component code; it is a disciplined Dispatcher allowlist with a deny-by-default posture.",
+      "takeaway": "Strong AEM teams treat Dispatcher as part of the security boundary."
+    },
+    {
+      "title": "Client library delivery issue after a frontend release",
+      "scenario": "New CSS and JS were deployed successfully, but the site still serves old clientlibs from cache because invalidation and browser caching rules were not aligned.",
+      "takeaway": "Dispatcher affects release quality as much as it affects raw response time."
+    }
+  ],
+  "codeSnippets": [
+    {
+      "title": "Basic filter rules",
+      "language": "conf",
+      "code": "/filter {\n  /0001 { /type \"allow\" /method \"GET\" /url \"/content/*\" }\n  /0002 { /type \"allow\" /method \"GET\" /url \"/etc.clientlibs/*\" }\n  /9999 { /type \"deny\"  /url \"*\" }\n}",
+      "explanation": "This simplified example allows only a small safe set of requests and denies everything else."
+    },
+    {
+      "title": "Simple cache configuration",
+      "language": "conf",
+      "code": "/cache {\n  /docroot \"/var/www/html\"\n  /rules {\n    /0000 { /glob \"*\" /type \"allow\" }\n  }\n}",
+      "explanation": "This shows the basic idea of enabling cached delivery through Dispatcher."
+    }
+  ],
+  "interviewQuestions": [
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is Dispatcher in AEM?",
+      "answer": "Dispatcher is a caching and request-filtering layer placed in front of AEM publish. It improves performance and helps protect publish instances from unnecessary or unsafe traffic.",
+      "explanation": "This is the most common Dispatcher question and should be answered clearly."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "Why is Dispatcher used in front of publish instances?",
+      "answer": "It reduces repeated rendering work by serving cached responses and helps filter requests before they reach AEM. That improves scalability and strengthens delivery security.",
+      "explanation": "A complete answer should mention both performance and protection."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is cache invalidation in Dispatcher?",
+      "answer": "Cache invalidation is the process of removing or marking cached content as stale when the source content changes. This ensures users eventually see the latest published version instead of old cached output.",
+      "explanation": "This shows you understand that caching must be paired with freshness control."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What are Dispatcher filters?",
+      "answer": "Dispatcher filters are rules that allow or deny requests based on patterns such as URL, method, or selectors. They are used to reduce attack surface and block unwanted requests.",
+      "explanation": "This is a frequent security-oriented Dispatcher question."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "Can Dispatcher be used for performance only?",
+      "answer": "No. Dispatcher is important for performance, but it is also a major part of security and delivery control because it filters traffic before requests reach publish.",
+      "explanation": "This is often asked to see if you understand Dispatcher beyond simple caching."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What happens when content is published and Dispatcher still serves the old page?",
+      "answer": "Usually the related cache was not flushed, was flushed incorrectly, or the request is being served from another caching layer. The next step is to check replication, flush agents or invalidation flow, and request path behavior.",
+      "explanation": "This bridges conceptual knowledge with real troubleshooting."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is the role of a farm file in Dispatcher configuration?",
+      "answer": "A farm file defines how requests are handled for a site or group of sites, including cache rules, filters, rendering configuration, and invalidation behavior. It is a major control point in Dispatcher setup.",
+      "explanation": "This is a practical configuration question used in hands-on interviews."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "Why is deny by default considered a good Dispatcher filter strategy?",
+      "answer": "Deny by default means only explicitly approved request patterns are allowed through. This is safer because unexpected paths or methods are blocked unless the team intentionally exposes them.",
+      "explanation": "Security-focused interviewers often like this answer."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is the relationship between CDN caching and Dispatcher caching?",
+      "answer": "A CDN caches content closer to end users at the network edge, while Dispatcher caches content closer to AEM publish. Many enterprise setups use both, but they serve different positions in the delivery chain.",
+      "explanation": "This is a useful architecture question that tests broader web delivery understanding."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "Why can personalization reduce Dispatcher cache efficiency?",
+      "answer": "Highly personalized pages vary by user or segment, so the same cached page cannot always be safely reused. Teams often isolate personalized parts so the rest of the page can still be cached effectively.",
+      "explanation": "This is a realistic tradeoff question seen in production-focused interviews."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "What would you watch for when caching pages that include authenticated or user-specific content?",
+      "answer": "I would be careful not to cache content that leaks one user's data to another user. I would separate personalized content, review authorization behavior carefully, and confirm the cache strategy respects authentication rules.",
+      "explanation": "This checks whether you understand the risk side of caching decisions."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "How can bad cache strategy hurt an AEM program even if the site looks fast?",
+      "answer": "Bad cache strategy can hide stale content problems, break personalized experiences, create invalidation failures, and make production behavior unpredictable. A fast page is not enough if correctness and operations suffer.",
+      "explanation": "This reflects a senior-level view of performance and operational quality."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "An author publishes a page, but users still see old content after several minutes. How would you investigate?",
+      "answer": "I would confirm the updated page exists on publish, then inspect Dispatcher invalidation, upstream CDN behavior, and whether the request path matches the cache entry that should have been flushed. I would also verify there is no second publish instance serving stale content.",
+      "explanation": "This is one of the most realistic Dispatcher troubleshooting questions."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "A new servlet endpoint works on author but returns 404 on publish through Dispatcher. What would you check?",
+      "answer": "I would check whether Dispatcher filters allow the request pattern, whether the endpoint is deployed and accessible on publish, and whether selectors, method, or extension are being blocked. I would also test the publish instance directly if possible.",
+      "explanation": "This shows you know to compare application behavior with web-tier rules."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "A business team wants a highly personalized homepage but also expects very high traffic. How would you think about the delivery design?",
+      "answer": "I would try to keep the main page cacheable and move personalized sections into smaller dynamic fragments or client-side requests. That gives the business personalization while preserving overall delivery performance.",
+      "explanation": "Interviewers use this to test tradeoff thinking between business needs and caching strategy."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "A site has low cache hit ratio in production. What areas would you review first?",
+      "answer": "I would review request patterns, cache rules, invalidation frequency, personalized content, query parameters, and whether unnecessary variations are creating many unique cache entries. I would also check if the frontend forces too many uncached calls after page load.",
+      "explanation": "This question checks whether you can diagnose poor cache behavior systematically."
+    }
+  ],
+  "debuggingScenarios": [
+    {
+      "title": "Live page is stale even though publish is correct",
+      "symptom": "Publish renders the new content when tested directly, but the public URL keeps showing the old version.",
+      "checks": [
+        "Check Dispatcher cache files or cache invalidation logs for the exact page path.",
+        "Review any CDN layer above Dispatcher to see whether the stale response is coming from a different cache.",
+        "Confirm the activation event covered both the page and any referenced fragments or assets that changed."
+      ],
+      "resolution": "Experienced teams compare publish output to public output first. That quickly tells you whether you are chasing a rendering issue or a cache issue."
+    },
+    {
+      "title": "Clientlibs or images return 404 after deployment",
+      "symptom": "The page HTML loads, but styles, scripts, or assets suddenly fail on the public site.",
+      "checks": [
+        "Verify the paths are allowed by Dispatcher filters and routed through the expected farm.",
+        "Check the docroot and cache structure so the generated files are actually reachable.",
+        "Confirm the deployment produced the expected hashed or versioned asset paths."
+      ],
+      "resolution": "Static delivery failures often come from filter or routing rules, not from the component markup that references the asset."
+    },
+    {
+      "title": "POST request works in lower environments but fails in production",
+      "symptom": "A form or AJAX endpoint returns a blocked response only after production rollout.",
+      "checks": [
+        "Review Dispatcher filter rules for the specific method and URL pattern.",
+        "Check whether CSRF, headers, or upstream proxy behavior differ in production.",
+        "Confirm the endpoint path is actually intended to be public and not accidentally routed through a deny rule."
+      ],
+      "resolution": "Production failures on POST endpoints often expose an incomplete Dispatcher allowlist, which is safer than a broad open rule but still needs controlled correction."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "title": "Using broad allow rules because they are quick",
+      "mistake": "Filters are opened widely to unblock a release without a clear understanding of what should actually be public.",
+      "impact": "The site becomes harder to secure and audit, and risky endpoints may be exposed unintentionally.",
+      "betterApproach": "Build a deny-by-default filter strategy and explicitly allow only the request patterns the site really needs."
+    },
+    {
+      "title": "Ignoring cache invalidation during feature design",
+      "mistake": "A feature is considered complete once publish renders it correctly, but nobody asks how cached pages should refresh.",
+      "impact": "Stakeholders see stale content and the team misdiagnoses the issue as a code bug.",
+      "betterApproach": "Plan cache behavior as part of the feature: what can cache, what must bypass, and what should invalidate on publish."
+    },
+    {
+      "title": "Caching personalized or session-sensitive output blindly",
+      "mistake": "Pages with user-specific content are treated like static pages without careful separation.",
+      "impact": "Users may see incorrect content or cache efficiency collapses once bypass rules are added late.",
+      "betterApproach": "Design for cacheability early and isolate truly personalized sections instead of making the whole page dynamic."
+    }
+  ]
+}

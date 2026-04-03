@@ -1,7 +1,7 @@
 "use client";
 
-import { cn } from "@/lib/utils/cn";
 import type { NavItem } from "@/types/content";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -21,15 +21,11 @@ export function MobileMenu({ items }: MobileMenuProps) {
         aria-expanded={open}
         aria-label="Toggle navigation menu"
       >
-        <span className="space-y-1">
-          <span className={cn("block h-0.5 w-4 rounded bg-current transition", open && "translate-y-1.5 rotate-45")} />
-          <span className={cn("block h-0.5 w-4 rounded bg-current transition", open && "opacity-0")} />
-          <span className={cn("block h-0.5 w-4 rounded bg-current transition", open && "-translate-y-1.5 -rotate-45")} />
-        </span>
+        {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
       </button>
 
       {open ? (
-        <div className="absolute inset-x-4 top-20 rounded-[2rem] border border-white/15 bg-slate-950/95 p-4 shadow-panel backdrop-blur">
+        <div className="absolute inset-x-4 top-20 animate-fade-up rounded-[2rem] border border-white/15 bg-slate-950/95 p-4 shadow-panel backdrop-blur">
           <nav className="flex flex-col gap-2">
             {items.map((item) => (
               <Link

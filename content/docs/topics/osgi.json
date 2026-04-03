@@ -1,0 +1,230 @@
+{
+  "order": 4,
+  "id": "osgi",
+  "title": "OSGi",
+  "description": "How OSGi shows up in production AEM work: shared business services, environment-specific configuration, scheduled jobs, and the debugging path when bundles or references behave differently outside local development.",
+  "beginnerExplanation": [
+    "In real AEM projects, OSGi is where backend behavior becomes maintainable. Teams put shared business logic, integrations, scheduled jobs, validation rules, and environment-aware configuration into services instead of repeating the same logic across servlets, models, and components.",
+    "The practical value is not just modularity in theory. It is the ability to change an API URL, retry policy, timeout, or feature flag without rewriting several components. On teams with many environments and multiple integrations, that separation matters every week.",
+    "The easiest way to sound experienced in OSGi interviews is to talk about service design, configuration discipline, and how you debug inactive components or missing references when something works locally but fails after deployment."
+  ],
+  "keyConcepts": [
+    {
+      "title": "Bundles",
+      "description": "A bundle is a deployable Java module that AEM loads and manages within the OSGi runtime."
+    },
+    {
+      "title": "Services",
+      "description": "Services expose reusable behavior that other classes can consume instead of duplicating logic."
+    },
+    {
+      "title": "Configurations",
+      "description": "Configurations externalize environment-specific values such as API URLs, timeouts, or feature settings."
+    },
+    {
+      "title": "Dependency Injection",
+      "description": "Services can reference each other through the OSGi container, which keeps code cleaner and more modular."
+    },
+    {
+      "title": "Lifecycle",
+      "description": "OSGi manages activation, update, and deactivation of components during the application lifecycle."
+    }
+  ],
+  "realWorldExamples": [
+    {
+      "title": "Shared commerce integration service",
+      "scenario": "Several components need product details from the same backend API. Instead of each component calling the API differently, the team builds one service with shared timeout handling, caching, and error mapping.",
+      "takeaway": "This is the kind of design that reduces duplication and makes later API changes survivable."
+    },
+    {
+      "title": "Environment-specific configuration for external endpoints",
+      "scenario": "Development points to a sandbox API, QA points to a staging API, and production uses a restricted production endpoint. The service code stays the same while OSGi configuration changes by environment.",
+      "takeaway": "This is why senior teams separate code from configuration instead of sprinkling environment checks through Java classes."
+    },
+    {
+      "title": "Scheduled content sync job",
+      "scenario": "A nightly job imports structured data from another system into AEM content or assets. The job is implemented as an OSGi component with a scheduler and a service user rather than a manually triggered admin script.",
+      "takeaway": "OSGi is often the cleanest place for operational backend behavior in AEM."
+    }
+  ],
+  "codeSnippets": [
+    {
+      "title": "Simple OSGi service",
+      "language": "java",
+      "code": "public interface GreetingService {\n  String getMessage(String name);\n}\n\n@Component(service = GreetingService.class)\npublic class GreetingServiceImpl implements GreetingService {\n  @Override\n  public String getMessage(String name) {\n    return \"Welcome, \" + name;\n  }\n}",
+      "explanation": "This shows the core pattern: define an interface, implement it, and register it as an OSGi service."
+    },
+    {
+      "title": "Using a referenced service",
+      "language": "java",
+      "code": "@Component(service = ProfileService.class)\npublic class ProfileService {\n  @Reference\n  private GreetingService greetingService;\n\n  public String getHeading(String userName) {\n    return greetingService.getMessage(userName);\n  }\n}",
+      "explanation": "The @Reference annotation injects another OSGi service, which makes shared backend behavior easy to reuse."
+    }
+  ],
+  "interviewQuestions": [
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is OSGi in AEM?",
+      "answer": "OSGi is the modular runtime used by AEM to manage Java bundles, services, and configurations. It helps organize backend functionality into reusable and independently managed pieces.",
+      "explanation": "This is the standard starting question for OSGi in AEM interviews."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is an OSGi bundle?",
+      "answer": "A bundle is a deployable Java module that contains code and metadata used by the OSGi container. AEM loads, activates, and manages these bundles at runtime.",
+      "explanation": "You do not need a long answer, but you should show that bundles are deployable modules."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is an OSGi service?",
+      "answer": "An OSGi service is reusable backend logic exposed through the OSGi runtime so other classes can reference it. It helps avoid duplicated logic across components and features.",
+      "explanation": "This checks whether you understand the service-oriented nature of AEM backend code."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is the purpose of @Component in AEM backend code?",
+      "answer": "The @Component annotation registers a class with the OSGi container so it can be managed, configured, and exposed as a service if needed.",
+      "explanation": "This is a practical annotation-level question often asked in coding rounds."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What does @Reference do in an OSGi class?",
+      "answer": "The @Reference annotation injects another OSGi service into the current class. It allows one service to reuse another service instead of creating it manually.",
+      "explanation": "Interviewers ask this to confirm you understand dependency injection in OSGi."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is the difference between an interface and an implementation for an OSGi service?",
+      "answer": "The interface defines the contract, while the implementation contains the actual logic and is registered with OSGi. Using interfaces helps keep services replaceable and easier to test.",
+      "explanation": "This is a basic design question with real maintainability implications."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "Why are OSGi configurations useful?",
+      "answer": "Configurations let you change values such as API endpoints, credentials, or feature settings without modifying code. This makes the same service adaptable across development, QA, and production.",
+      "explanation": "A strong answer connects configuration to environment flexibility."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is the purpose of an activate method in an OSGi component?",
+      "answer": "An activate method is used to initialize a component when OSGi starts it, often by reading configuration or preparing internal state. It is part of the service lifecycle.",
+      "explanation": "Mentioning lifecycle awareness makes the answer better."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "How do OSGi services and Sling Models work together in AEM?",
+      "answer": "Sling Models adapt request or resource data for rendering, and they can call OSGi services for reusable business logic. This keeps the view-related code separate from shared backend behavior.",
+      "explanation": "This is a common architecture question because both patterns are used together frequently."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "When would you create a utility class versus an OSGi service?",
+      "answer": "I would use a utility class only for very small stateless helpers that do not need configuration or lifecycle management. If the logic is reused across features, may need configuration, or should be injectable, I would make it an OSGi service.",
+      "explanation": "This question tests judgment, not just syntax knowledge."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "Why is service design important in a large AEM codebase?",
+      "answer": "Good service design reduces duplication, keeps business logic centralized, and makes testing and maintenance easier as the codebase grows. Poorly designed services often create coupling and repeated logic across components.",
+      "explanation": "Senior interviewers often care more about design judgment than annotation knowledge."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "What are common reasons an OSGi component may stay unsatisfied or inactive?",
+      "answer": "Common causes include missing referenced services, invalid configuration, annotation mistakes, or runtime exceptions during activation. Checking the component status and logs is usually the first step.",
+      "explanation": "This is a realistic troubleshooting question seen in experienced-level interviews."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "You need to integrate AEM with an external product API. How would OSGi help?",
+      "answer": "I would create an OSGi service for the API client, keep endpoint and timeout values in configuration, and expose reusable methods to components or jobs that need product data. This keeps integration logic centralized and environment-aware.",
+      "explanation": "This is a very common integration design question."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "A service works in local development but fails in QA because the endpoint is different. What would you change?",
+      "answer": "I would move the endpoint and related settings into OSGi configuration so each environment can provide its own values without code changes. I would also review how the configuration is deployed with the application.",
+      "explanation": "This shows whether you understand the practical role of configuration."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "An OSGi component is deployed but not active. How would you debug it?",
+      "answer": "I would inspect the OSGi console or logs to see whether the component is unsatisfied, missing a dependency, or failing during activation. Then I would verify referenced services, configuration values, and any exceptions thrown by the component.",
+      "explanation": "This is a strong troubleshooting answer because it starts with status visibility and logs."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "A service has become a large class used by many unrelated features. What would you do?",
+      "answer": "I would split responsibilities into smaller services with clearer ownership and interfaces, then update consumers gradually. A single overloaded service often becomes hard to test, risky to change, and unclear to new developers.",
+      "explanation": "This question checks architecture judgment in a growing codebase."
+    }
+  ],
+  "debuggingScenarios": [
+    {
+      "title": "Service reference stays null after deployment",
+      "symptom": "The code compiles, but the consuming service or servlet never receives the injected dependency in the target environment.",
+      "checks": [
+        "Check whether the providing bundle is active and the component is satisfied in the OSGi console.",
+        "Review service interface export or import issues and whether the component registration is correct.",
+        "Inspect logs for unsatisfied references instead of debugging only the consuming class."
+      ],
+      "resolution": "Null references in OSGi are often runtime wiring problems. The fastest fix usually comes from checking component state before changing application logic."
+    },
+    {
+      "title": "Configuration is ignored in one environment",
+      "symptom": "The service works locally but keeps using the wrong endpoint or default values after deployment.",
+      "checks": [
+        "Verify the configuration PID and file naming pattern are correct for the component.",
+        "Check run mode or environment-specific packaging so the expected config is actually installed.",
+        "Inspect the active OSGi config in the target environment instead of assuming the package content was applied."
+      ],
+      "resolution": "Most configuration bugs come from packaging, naming, or environment mapping issues rather than from the service code itself."
+    },
+    {
+      "title": "Scheduled job runs too often or overlaps",
+      "symptom": "A scheduled sync suddenly creates duplicate writes or too much load after rollout.",
+      "checks": [
+        "Review scheduler configuration and whether multiple instances can run the same job.",
+        "Check concurrency handling, idempotency, and whether the job is safe to rerun.",
+        "Inspect logs for long-running executions that may overlap with the next schedule."
+      ],
+      "resolution": "Operational OSGi code needs the same production discipline as user-facing code: concurrency control, logging, and safe retries."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "title": "Leaving business logic inside servlets or Sling Models",
+      "mistake": "Feature-specific classes begin to own shared rules because it feels faster initially.",
+      "impact": "The same logic gets copied to other places and later changes become inconsistent.",
+      "betterApproach": "Move reusable rules into services early so components and endpoints stay thin."
+    },
+    {
+      "title": "Using broad admin access in backend services",
+      "mistake": "A service grabs excessive repository access because permissions were simpler during development.",
+      "impact": "Security risk increases and production debugging becomes harder because the code does not reflect least-privilege behavior.",
+      "betterApproach": "Use service users with narrow permissions and keep repository access explicit."
+    },
+    {
+      "title": "Treating external API calls as always reliable",
+      "mistake": "A service calls an upstream system with minimal timeout, retry, or error handling strategy.",
+      "impact": "One unstable dependency turns into slow pages, broken authoring flows, or noisy incidents.",
+      "betterApproach": "Design OSGi services with defensive defaults: timeouts, retries where appropriate, clear fallbacks, and useful logs."
+    }
+  ]
+}

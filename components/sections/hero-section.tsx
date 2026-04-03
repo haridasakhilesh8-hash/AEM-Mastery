@@ -12,7 +12,7 @@ interface HeroSectionProps {
 const stats = [
   { value: "20+", label: "guided AEM topics" },
   { value: "4", label: "role-based learning paths" },
-  { value: "12", label: "practical tutorials" }
+  { value: "30+", label: "practical tutorials" }
 ];
 
 export function HeroSection({ title, description, primaryCta, secondaryCta }: HeroSectionProps) {

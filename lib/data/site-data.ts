@@ -11,20 +11,20 @@ import type {
   TopicCategorySlug,
   Tutorial
 } from "@/types/content";
+import {
+  getFeaturedTutorial as getFeaturedTutorialEntry,
+  tutorialCatalog,
+  tutorialCategories as tutorialCategoryLabels
+} from "@/lib/data/tutorials-data";
 
 export const siteConfig: SiteConfig = {
   name: "AEM Mastery",
-  tagline: "Structured Adobe Experience Manager learning for modern teams",
+  tagline: "Interview-grade Adobe Experience Manager prep for modern teams",
   description:
-    "A premium learning platform for Adobe Experience Manager authors, developers, admins, and architects.",
+    "A premium AEM interview preparation platform for authors, developers, admins, and architects.",
   navItems: [
     { href: "/", label: "Home" },
     { href: "/learning-paths", label: "Learning Paths" },
-    { href: "/topics", label: "Topics" },
-    { href: "/tutorials", label: "Tutorials" },
-    { href: "/case-studies", label: "Case Studies" },
-    { href: "/resources", label: "Resources" },
-    { href: "/blog", label: "Blog" },
     { href: "/faq", label: "FAQ" }
   ],
   footerColumns: [
@@ -37,19 +37,17 @@ export const siteConfig: SiteConfig = {
       ]
     },
     {
-      title: "Learn",
+      title: "Study",
       links: [
         { href: "/learning-paths", label: "Learning Paths" },
-        { href: "/topics", label: "AEM Topics" },
-        { href: "/tutorials", label: "Tutorials" }
+        { href: "/faq", label: "FAQ" }
       ]
     },
     {
-      title: "Explore",
+      title: "Company",
       links: [
-        { href: "/case-studies", label: "Case Studies" },
-        { href: "/resources", label: "Resources" },
-        { href: "/blog", label: "Blog" }
+        { href: "/about", label: "About" },
+        { href: "/contact", label: "Contact" }
       ]
     }
   ]
@@ -994,268 +992,9 @@ export const learningPaths: LearningPath[] = [
   }
 ];
 
-export const tutorials: Tutorial[] = [
-  {
-    slug: "tour-of-the-aem-platform",
-    title: "Tour of the AEM Platform",
-    description:
-      "A guided walkthrough of Sites, Assets, authoring, and the core delivery model for new learners.",
-    level: "Beginner",
-    duration: "18 min",
-    audience: ["Author", "Developer", "Marketer"],
-    topicSlugs: ["what-is-aem", "aem-versions-and-deployment-models"]
-  },
-  {
-    slug: "request-flow-walkthrough",
-    title: "Understand the AEM Request Flow",
-    description:
-      "Trace a page request from URL resolution to Sling rendering so architecture concepts feel concrete.",
-    level: "Beginner",
-    duration: "22 min",
-    audience: ["Developer", "Admin"],
-    topicSlugs: ["aem-architecture", "author-publish-dispatcher"]
-  },
-  {
-    slug: "author-to-publish-content-flow",
-    title: "Author to Publish Content Flow",
-    description:
-      "See how content moves through approval, activation, cache invalidation, and public delivery.",
-    level: "Beginner",
-    duration: "20 min",
-    audience: ["Author", "Admin"],
-    topicSlugs: ["author-publish-dispatcher", "workflows-and-approvals"]
-  },
-  {
-    slug: "build-your-first-landing-page",
-    title: "Build Your First AEM Landing Page",
-    description:
-      "Use templates and components to create a polished campaign page without custom code.",
-    level: "Beginner",
-    duration: "25 min",
-    audience: ["Author", "Marketer"],
-    topicSlugs: ["pages-templates-and-components"]
-  },
-  {
-    slug: "cloud-service-readiness-checklist",
-    title: "Cloud Service Readiness Checklist",
-    description:
-      "Review the platform and delivery questions teams should answer before moving toward AEM as a Cloud Service.",
-    level: "Beginner",
-    duration: "16 min",
-    audience: ["Admin", "Architect", "Developer"],
-    topicSlugs: ["aem-versions-and-deployment-models"]
-  },
-  {
-    slug: "repository-tour-and-content-lookup",
-    title: "Repository Tour and Content Lookup",
-    description:
-      "Navigate key repository paths and understand how code, content, templates, and policies relate.",
-    level: "Intermediate",
-    duration: "20 min",
-    audience: ["Developer", "Admin"],
-    topicSlugs: ["repository-structure-crx-jcr"]
-  },
-  {
-    slug: "configure-template-policies-for-authors",
-    title: "Configure Template Policies for Authors",
-    description:
-      "Use content policies and style controls to make pages more flexible without sacrificing governance.",
-    level: "Intermediate",
-    duration: "22 min",
-    audience: ["Developer", "Author"],
-    topicSlugs: ["core-components-and-content-policies"]
-  },
-  {
-    slug: "fragment-strategy-for-multichannel-content",
-    title: "Fragment Strategy for Multichannel Content",
-    description:
-      "Choose between experience fragments and content fragments for campaign, app, and reusable web scenarios.",
-    level: "Intermediate",
-    duration: "26 min",
-    audience: ["Author", "Architect", "Content Strategist"],
-    topicSlugs: ["experience-fragments-and-content-fragments"]
-  },
-  {
-    slug: "organize-your-dam-for-campaign-scale",
-    title: "Organize Your DAM for Campaign Scale",
-    description:
-      "Set up folder strategy, metadata, and naming rules that help large marketing teams find and reuse assets.",
-    level: "Beginner",
-    duration: "18 min",
-    audience: ["Author", "Marketer", "Admin"],
-    topicSlugs: ["digital-asset-management"]
-  },
-  {
-    slug: "local-sdk-project-bootstrap",
-    title: "Local SDK Project Bootstrap",
-    description:
-      "Go from project archetype to a working local AEM setup with a clearer mental model of module responsibilities.",
-    level: "Intermediate",
-    duration: "30 min",
-    audience: ["Developer", "Admin"],
-    topicSlugs: ["project-setup-and-local-development"]
-  },
-  {
-    slug: "service-and-model-wiring-basics",
-    title: "Service and Model Wiring Basics",
-    description:
-      "Connect OSGi services and Sling Models in a way that keeps custom AEM code focused and reusable.",
-    level: "Intermediate",
-    duration: "28 min",
-    audience: ["Developer"],
-    topicSlugs: ["sling-osgi-fundamentals"]
-  },
-  {
-    slug: "build-a-reusable-hero-component",
-    title: "Build a Reusable Hero Component",
-    description:
-      "Create a custom hero using Sling Models, HTL, dialog configuration, and structured front-end assets.",
-    level: "Intermediate",
-    duration: "45 min",
-    audience: ["Developer"],
-    topicSlugs: ["htl-sling-models-and-rendering", "editable-templates-and-component-development"]
-  },
-  {
-    slug: "dialog-and-clientlib-integration",
-    title: "Dialog and ClientLib Integration",
-    description:
-      "Connect author dialog fields to front-end behavior and packaged CSS or JavaScript cleanly.",
-    level: "Intermediate",
-    duration: "35 min",
-    audience: ["Developer"],
-    topicSlugs: ["servlets-clientlibs-and-dialogs"]
-  },
-  {
-    slug: "multi-component-landing-page-build",
-    title: "Multi-Component Landing Page Build",
-    description:
-      "Combine template structure, policies, dialogs, and front-end assets to create a scalable landing page system.",
-    level: "Advanced",
-    duration: "48 min",
-    audience: ["Developer", "Architect"],
-    topicSlugs: ["editable-templates-and-component-development"]
-  },
-  {
-    slug: "approval-workflow-for-marketing-pages",
-    title: "Approval Workflow for Marketing Pages",
-    description:
-      "Create a simple content workflow that routes pages through review before publication.",
-    level: "Intermediate",
-    duration: "24 min",
-    audience: ["Author", "Admin"],
-    topicSlugs: ["workflows-and-approvals"]
-  },
-  {
-    slug: "targeted-homepage-experience-planning",
-    title: "Targeted Homepage Experience Planning",
-    description:
-      "Define an audience-aware experience without overcomplicating authoring or measurement.",
-    level: "Advanced",
-    duration: "21 min",
-    audience: ["Marketer", "Architect"],
-    topicSlugs: ["personalization-and-contexthub"]
-  },
-  {
-    slug: "regional-site-rollout-with-msm",
-    title: "Regional Site Rollout with MSM",
-    description:
-      "Set up a blueprint and live copies for a global content rollout with regional variation control.",
-    level: "Advanced",
-    duration: "42 min",
-    audience: ["Author", "Architect", "Admin"],
-    topicSlugs: ["msm-and-localization"]
-  },
-  {
-    slug: "graph-ql-powered-content-fragment-delivery",
-    title: "GraphQL-Powered Content Fragment Delivery",
-    description:
-      "Publish structured AEM content to downstream channels using content fragment models and GraphQL.",
-    level: "Advanced",
-    duration: "40 min",
-    audience: ["Developer", "Architect"],
-    topicSlugs: ["headless-aem-and-graphql"]
-  },
-  {
-    slug: "search-driven-resource-center",
-    title: "Build a Search-Driven Resource Center",
-    description:
-      "Plan navigation, filtering, and findability patterns for large AEM content libraries.",
-    level: "Intermediate",
-    duration: "30 min",
-    audience: ["Developer", "Author", "Architect"],
-    topicSlugs: ["forms-search-and-navigation"]
-  },
-  {
-    slug: "pipeline-ready-aem-project-checklist",
-    title: "Make an AEM Project Pipeline Ready",
-    description:
-      "Review project structure, test gates, and deployment expectations for Cloud Manager delivery.",
-    level: "Advanced",
-    duration: "28 min",
-    audience: ["Developer", "Admin"],
-    topicSlugs: ["cloud-manager-and-cicd"]
-  },
-  {
-    slug: "dispatcher-rule-review-workshop",
-    title: "Dispatcher Rule Review Workshop",
-    description:
-      "Audit cache and security rules to improve runtime safety and delivery consistency.",
-    level: "Advanced",
-    duration: "32 min",
-    audience: ["Developer", "Admin", "Architect"],
-    topicSlugs: ["dispatcher-caching-and-security"]
-  },
-  {
-    slug: "debugging-a-broken-component-release",
-    title: "Debugging a Broken Component Release",
-    description:
-      "Walk through a realistic troubleshooting sequence for an issue that appears after deployment.",
-    level: "Advanced",
-    duration: "27 min",
-    audience: ["Developer", "Admin"],
-    topicSlugs: ["testing-and-debugging"]
-  },
-  {
-    slug: "seo-and-accessibility-checklist-for-aem-pages",
-    title: "SEO and Accessibility Checklist for AEM Pages",
-    description:
-      "Apply content and component quality checks before a site or campaign goes live.",
-    level: "Intermediate",
-    duration: "24 min",
-    audience: ["Author", "Developer", "Marketer"],
-    topicSlugs: ["seo-accessibility-and-performance"]
-  },
-  {
-    slug: "planning-an-aem-integration-landscape",
-    title: "Planning an AEM Integration Landscape",
-    description:
-      "Map what should live in AEM versus Adobe services or external APIs before implementation starts.",
-    level: "Advanced",
-    duration: "29 min",
-    audience: ["Architect", "Developer", "Marketer"],
-    topicSlugs: ["adobe-integrations"]
-  },
-  {
-    slug: "release-planning-for-aem-teams",
-    title: "Release Planning for AEM Teams",
-    description:
-      "Coordinate launches, upgrades, and content readiness across technical and business stakeholders.",
-    level: "Advanced",
-    duration: "26 min",
-    audience: ["Admin", "Architect", "Content Strategist"],
-    topicSlugs: ["migration-upgrades-and-launches"]
-  },
-  {
-    slug: "tooling-stack-for-new-aem-teams",
-    title: "Tooling Stack for New AEM Teams",
-    description:
-      "Choose the core tools, docs, and starter assets that make onboarding smoother for mixed-skill teams.",
-    level: "Beginner",
-    duration: "15 min",
-    audience: ["Developer", "Admin", "Author"],
-    topicSlugs: ["tools-and-community"]
-  }
-];
+export const tutorialCategories = tutorialCategoryLabels;
+
+export const tutorials: Tutorial[] = tutorialCatalog;
 
 export const caseStudies: CaseStudy[] = [
   {
@@ -1521,6 +1260,10 @@ export function getTutorialBySlug(slug: string) {
 
 export function getTutorialsBySlugs(slugs: string[]) {
   return slugs.map((slug) => getTutorialBySlug(slug)).filter(Boolean) as Tutorial[];
+}
+
+export function getFeaturedTutorial() {
+  return getFeaturedTutorialEntry();
 }
 
 export function getResourcesBySlugs(slugs: string[]) {

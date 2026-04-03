@@ -1,0 +1,230 @@
+{
+  "order": 3,
+  "id": "components-htl",
+  "title": "Components & HTL",
+  "description": "How component work actually feels on AEM teams: designing authorable UI, extending Core Components, keeping HTL simple, and debugging why a dialog value saves correctly but still does not render the way the business expects.",
+  "beginnerExplanation": [
+    "On a real project, an AEM component is not just markup. It is the contract between developers and authors. Good components solve two problems at the same time: they render clean HTML for the site and they make authoring predictable enough that marketing teams do not need developer help for every change.",
+    "HTL matters because it is where component output becomes visible, but most long-term component quality issues are not really about HTML syntax. They come from weak dialog design, poor content modeling, over-customization, or trying to bypass reusable patterns that already exist in Core Components.",
+    "The practical mindset is simple: keep HTL readable, push logic into models and services, and design dialogs and template policies around how authors actually work under deadline pressure."
+  ],
+  "keyConcepts": [
+    {
+      "title": "HTL Rendering",
+      "description": "HTL prints authored values, loops through lists, and conditionally renders markup while staying close to HTML."
+    },
+    {
+      "title": "Dialogs",
+      "description": "Dialogs are the fields authors use to configure components. Good dialog design reduces author mistakes and support overhead."
+    },
+    {
+      "title": "Editable Templates",
+      "description": "Editable templates define page structure and allowed components so new pages can be created consistently."
+    },
+    {
+      "title": "Policies",
+      "description": "Policies control design-time settings such as styles, allowed components, and default behavior."
+    },
+    {
+      "title": "Core Components",
+      "description": "Core Components provide production-ready building blocks that teams often extend instead of rewriting from scratch."
+    }
+  ],
+  "realWorldExamples": [
+    {
+      "title": "Homepage hero built on top of Core Components",
+      "scenario": "A platform team extends an existing Core Component pattern for brand styling and analytics fields instead of creating a hero from nothing. The authors get a familiar editing experience and the team keeps upgrade risk under control.",
+      "takeaway": "Experienced AEM teams usually reuse first and customize second."
+    },
+    {
+      "title": "Editable template for campaign landing pages",
+      "scenario": "Marketing wants fast page creation, but design leadership wants strict layout control. The answer is an editable template with approved component regions and policies rather than fully free-form page building.",
+      "takeaway": "This is where component work meets governance and author experience."
+    },
+    {
+      "title": "Dialog redesign after author complaints",
+      "scenario": "A component initially ships with too many optional fields and inconsistent naming. Authors keep misconfiguring it, so the team simplifies the dialog, adds clear field labels, and uses policies for design-time choices.",
+      "takeaway": "In AEM, poor authoring UX becomes a support cost very quickly."
+    }
+  ],
+  "codeSnippets": [
+    {
+      "title": "Simple HTL example",
+      "language": "html",
+      "code": "<section class=\"promo\">\n  <h2>${properties.title}</h2>\n\n  <p data-sly-test=\"${properties.description}\">\n    ${properties.description}\n  </p>\n\n  <a\n    data-sly-test=\"${properties.link && properties.label}\"\n    href=\"${properties.link}\"\n  >\n    ${properties.label}\n  </a>\n</section>",
+      "explanation": "This HTL snippet renders authored values and avoids empty markup when optional content is missing."
+    },
+    {
+      "title": "Basic dialog field",
+      "language": "xml",
+      "code": "<title\n    jcr:primaryType=\"nt:unstructured\"\n    sling:resourceType=\"granite/ui/components/coral/foundation/form/textfield\"\n    fieldLabel=\"Title\"\n    name=\"./title\"/>",
+      "explanation": "Dialogs define the authoring experience. Even simple fields like this are part of component quality in AEM."
+    }
+  ],
+  "interviewQuestions": [
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is a component in AEM?",
+      "answer": "A component is a reusable content building block used to create pages in AEM. It combines authored data, rendering logic, and author configuration such as dialogs.",
+      "explanation": "This is one of the most common frontend-focused AEM interview questions."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is HTL?",
+      "answer": "HTL stands for HTML Template Language. It is the standard templating language in AEM used to render content safely and cleanly without putting too much Java logic in the markup.",
+      "explanation": "A short answer should mention both rendering and safety."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "Why is HTL preferred over JSP in modern AEM projects?",
+      "answer": "HTL is easier to read, safer against common output issues, and better aligned with AEM's component model. It encourages separation between view rendering and backend logic.",
+      "explanation": "Mentioning maintainability and security makes the answer stronger."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is a dialog in AEM?",
+      "answer": "A dialog defines the fields that authors use to configure a component, such as text, links, images, or options. It is part of the authoring experience, not just the rendering layer.",
+      "explanation": "This shows that good component work includes author usability."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What are Core Components in AEM?",
+      "answer": "Core Components are Adobe-provided reusable components that follow recommended patterns for authoring, accessibility, and maintainability. Teams often extend or proxy them instead of starting from scratch.",
+      "explanation": "Interviewers like to hear that you understand reuse and upgrade-friendly development."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is the difference between a component dialog and a template policy?",
+      "answer": "A dialog stores content entered for a specific component instance, while a template policy defines shared design-time rules such as allowed styles or defaults. One is author content, and the other is governance.",
+      "explanation": "This distinction comes up often in practical AEM work."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What does data-sly-test do in HTL?",
+      "answer": "data-sly-test conditionally renders markup only when the given expression is true. It is commonly used to avoid empty HTML when optional content is not provided.",
+      "explanation": "This is a simple syntax question that often appears in screen rounds."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What does data-sly-list do in HTL?",
+      "answer": "data-sly-list is used to iterate over a collection and render markup for each item. It is commonly used with links, cards, navigation items, or multifield content.",
+      "explanation": "This checks whether you know the most common HTL directives."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is an editable template and why is it useful?",
+      "answer": "An editable template defines page structure, allowed components, and policies through the UI. It reduces repeated development work and gives authors a controlled but flexible page-building system.",
+      "explanation": "A good answer connects editable templates to both speed and governance."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is sling:resourceSuperType used for in component development?",
+      "answer": "It is used to inherit rendering and behavior from another component, often a base component or a Core Component. This helps teams reuse implementation without copying files everywhere.",
+      "explanation": "Inheritance is a common real-world component pattern in AEM."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "How does HTL help with output safety and context-aware rendering?",
+      "answer": "HTL applies context-aware escaping when output is rendered in HTML, attributes, URLs, or scripts. This helps reduce common rendering mistakes and lowers XSS risk when compared with less structured templating approaches.",
+      "explanation": "This is an advanced but realistic question for senior frontend-oriented roles."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "When would you extend a Core Component instead of building a new one?",
+      "answer": "I would extend a Core Component when the existing behavior covers most of the need and the team only needs targeted changes such as styling, dialog additions, or small rendering updates. That keeps the solution more upgrade-friendly.",
+      "explanation": "Interviewers want to hear pragmatic reuse, not automatic reinvention."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "An author says a dialog field saves correctly, but nothing appears on the page. What would you check?",
+      "answer": "I would verify the property name in the dialog, confirm the HTL references the same property, and check whether conditional rendering is hiding the output. I would also inspect the saved value in the repository.",
+      "explanation": "This is a common debugging scenario in AEM component development."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "You need a reusable promo component that works across many pages and markets. What design choices would you make?",
+      "answer": "I would keep the authored fields simple, define clear defaults, support localization where needed, and avoid market-specific logic hardcoded into the component. If a Core Component can cover most of the need, I would extend it instead of building everything from scratch.",
+      "explanation": "This tests whether you think about reuse, authoring, and maintainability together."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "A project needs to customize a Core Component but still remain easy to upgrade. How would you approach it?",
+      "answer": "I would prefer proxying or extending the Core Component through resourceSuperType, keeping custom changes narrow and documented. I would avoid copying the full component unless the requirements truly justify it.",
+      "explanation": "A strong answer balances flexibility with long-term maintainability."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "A container component allows authors to add many nested items, but pages are becoming difficult to manage. What would you improve?",
+      "answer": "I would review whether the authoring model is too open, reduce unnecessary nesting, introduce policies or allowed-component limits, and improve field labeling and structure. I would also look at whether the UI should encourage more opinionated composition.",
+      "explanation": "This is realistic because component quality includes author experience, not only rendered output."
+    }
+  ],
+  "debuggingScenarios": [
+    {
+      "title": "Dialog value saves but nothing renders",
+      "symptom": "Authors can save the field on author, yet the component output is empty or partially missing.",
+      "checks": [
+        "Inspect the content node and verify the property name matches the dialog field name.",
+        "Check the Sling Model getter or HTL property reference for typos or null assumptions.",
+        "Review data-sly-test conditions because a falsey value may be suppressing the markup."
+      ],
+      "resolution": "Most of these bugs come from dialog-to-model mismatches, not from CSS. Good teams inspect repository state before touching the frontend."
+    },
+    {
+      "title": "Component works on author but breaks on publish",
+      "symptom": "Authors preview the section successfully, but publish shows missing styles, missing markup, or broken links.",
+      "checks": [
+        "Confirm the component package and client libraries are deployed on publish.",
+        "Check template policies and allowed components in the publish environment.",
+        "Validate that publish content has all referenced assets and values after replication."
+      ],
+      "resolution": "Publish-only failures are often environment or policy issues, so treat deployment and content parity as first checks."
+    },
+    {
+      "title": "Extended Core Component stops inheriting expected behavior",
+      "symptom": "A customization based on resource super type no longer behaves like the base component after a change.",
+      "checks": [
+        "Verify sling:resourceSuperType still points to the correct base component.",
+        "Check whether a local script override is unintentionally replacing inherited behavior.",
+        "Review model delegation or proxy component configuration if the component uses Core Component patterns."
+      ],
+      "resolution": "When extending Core Components, inheritance and delegation wiring are usually the first places to inspect."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "title": "Rebuilding Core Component behavior from scratch",
+      "mistake": "Teams create a new custom component for every UI variation, even when Core Components already solve most of the problem.",
+      "impact": "Maintenance cost grows quickly and later upgrades become harder than they need to be.",
+      "betterApproach": "Start from Core Components or a strong internal base pattern, then add only the customization the business truly needs."
+    },
+    {
+      "title": "Treating the dialog as an afterthought",
+      "mistake": "The rendering looks fine, but the authoring experience is confusing, inconsistent, or too flexible.",
+      "impact": "Authors enter bad data, support tickets increase, and the component gains a reputation for being unreliable.",
+      "betterApproach": "Design the author experience as part of the feature. Clear field names, defaults, help text, and policies save real project time."
+    },
+    {
+      "title": "Pushing business logic into HTL",
+      "mistake": "HTL files grow into mini application layers with complicated conditions and data preparation.",
+      "impact": "Changes become risky because rendering behavior is spread across markup instead of being modeled clearly.",
+      "betterApproach": "Use Sling Models and services for logic, and keep HTL close to presentation."
+    }
+  ]
+}

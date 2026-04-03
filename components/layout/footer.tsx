@@ -4,13 +4,13 @@ import { Container } from "@/components/ui/container";
 
 export function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-950 text-slate-300">
+    <footer className="border-t border-white/10 bg-slate-950 text-slate-300">
       <Container className="grid gap-12 py-14 lg:grid-cols-[1.2fr_repeat(3,1fr)]">
         <div className="max-w-sm">
           <p className="font-display text-2xl text-white">{siteConfig.name}</p>
           <p className="mt-4 text-sm leading-7 text-slate-400">{siteConfig.tagline}</p>
           <p className="mt-5 text-sm leading-7 text-slate-400">
-            Learn AEM through structured paths, practical case studies, and implementation-focused content.
+            Premium interview prep for AEM fundamentals, platform architecture, and real-world implementation scenarios.
           </p>
         </div>
 

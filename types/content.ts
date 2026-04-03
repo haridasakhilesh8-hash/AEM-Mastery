@@ -1,5 +1,13 @@
 export type RoleSlug = "author" | "developer" | "admin" | "architect";
 export type TopicLevel = "Beginner" | "Intermediate" | "Advanced";
+export type TutorialCategory =
+  | "Foundations"
+  | "Authoring"
+  | "Development"
+  | "Workflows"
+  | "Advanced Delivery"
+  | "Operations"
+  | "Quality & Optimization";
 export type TopicCategorySlug =
   | "fundamentals"
   | "authoring"
@@ -69,10 +77,35 @@ export interface Tutorial {
   slug: string;
   title: string;
   description: string;
+  summary: string;
+  category: TutorialCategory;
   level: TopicLevel;
   duration: string;
   audience: Audience[];
-  topicSlugs: string[];
+  prerequisites: string[];
+  objectives: string[];
+  sections: TutorialSection[];
+  example: TutorialExample;
+  takeaways: string[];
+  relatedTopics: string[];
+  nextTutorials: string[];
+  featured?: boolean;
+}
+
+export interface TutorialSection {
+  title: string;
+  description: string;
+  steps: string[];
+  codeSample?: {
+    language: string;
+    code: string;
+    caption?: string;
+  };
+}
+
+export interface TutorialExample {
+  title: string;
+  description: string;
 }
 
 export interface CaseStudy {

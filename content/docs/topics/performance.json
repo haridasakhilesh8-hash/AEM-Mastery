@@ -1,0 +1,230 @@
+{
+  "order": 9,
+  "id": "performance",
+  "title": "Performance",
+  "description": "How performance problems really appear on AEM programs: expensive rendering, weak cacheability, heavy client payloads, and the debugging patterns teams use when pages are technically correct but still feel slow.",
+  "beginnerExplanation": [
+    "Performance on AEM projects is usually a combination problem. A page can be slow because the backend did too much work, because the request was not cacheable, because the frontend shipped too much CSS and JavaScript, or because media delivery was careless. Looking at only one layer leads to the wrong fix surprisingly often.",
+    "That is why experienced AEM teams ask a few practical questions early: Is the page cached? Are repository queries efficient? Are components doing repeated lookups during rendering? Are client libraries and images heavier than they need to be? Those questions solve more real issues than abstract optimization advice.",
+    "In interviews, strong answers sound measured. You explain how you would identify the real bottleneck before optimizing, because tuning the wrong layer is common on large CMS platforms."
+  ],
+  "keyConcepts": [
+    {
+      "title": "Client Libraries",
+      "description": "CSS and JavaScript should be grouped and loaded intentionally so pages do not carry unnecessary frontend weight."
+    },
+    {
+      "title": "Caching Strategy",
+      "description": "Dispatcher and browser caching help avoid repeated rendering work and improve response time."
+    },
+    {
+      "title": "Rendering Efficiency",
+      "description": "Components should avoid expensive work during request rendering, especially repeated lookups or unnecessary processing."
+    },
+    {
+      "title": "Query Optimization",
+      "description": "Repository queries should be selective and supported by proper indexing when needed."
+    },
+    {
+      "title": "Media Optimization",
+      "description": "Image size, lazy loading, and responsive delivery strongly affect perceived page speed."
+    }
+  ],
+  "realWorldExamples": [
+    {
+      "title": "Homepage with good backend times but poor user experience",
+      "scenario": "The page is cached and publish responds quickly, but the browser still struggles because oversized imagery and too many client libraries are loaded above the fold.",
+      "takeaway": "AEM performance is never only a publish-server conversation."
+    },
+    {
+      "title": "Slow content listing caused by repeated repository work",
+      "scenario": "A component renders dozens of cards and each card triggers its own repository lookup and model adaptation. The page works functionally, but render time climbs as content volume grows.",
+      "takeaway": "This is a common AEM anti-pattern: correct output with expensive repeated work."
+    },
+    {
+      "title": "Search page stabilized by query and cache improvements",
+      "scenario": "A listing page initially runs broad repository queries on every request. After the team narrows the query, validates indexes, and caches the safe parts of the page, response times become predictable.",
+      "takeaway": "Good performance work usually combines query design and delivery strategy."
+    }
+  ],
+  "codeSnippets": [
+    {
+      "title": "Explicit client library inclusion",
+      "language": "html",
+      "code": "<head data-sly-use.clientlib=\"/libs/granite/sightly/templates/clientlib.html\">\n  <sly data-sly-call=\"${clientlib.css @ categories='company.site.base'}\"></sly>\n</head>\n<body>\n  <sly data-sly-call=\"${clientlib.js @ categories='company.site.base'}\"></sly>\n</body>",
+      "explanation": "Explicit client library categories make it easier to keep frontend payloads under control."
+    },
+    {
+      "title": "Lazy-loaded image example",
+      "language": "html",
+      "code": "<img\n  src=\"/content/dam/site/hero.jpg\"\n  alt=\"Campaign hero\"\n  loading=\"lazy\"\n  width=\"1440\"\n  height=\"720\">",
+      "explanation": "This is a small example, but it reflects a useful performance habit: do not eagerly load everything if the browser can defer off-screen media."
+    }
+  ],
+  "interviewQuestions": [
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What are common causes of slow performance in an AEM project?",
+      "answer": "Common causes include poor caching, expensive repository queries, oversized images, heavy client libraries, and components that do too much work during rendering. Performance usually depends on multiple layers together.",
+      "explanation": "This is a broad but very realistic opening question for performance discussions."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "Why is caching important for AEM performance?",
+      "answer": "Caching reduces repeated rendering work by serving previously generated responses or assets instead of rebuilding them every time. This lowers load on publish and improves response speed.",
+      "explanation": "A good answer should mention both speed and reduced server load."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "How do images affect AEM site performance?",
+      "answer": "Large or poorly optimized images increase page weight and slow down the user experience. Even if the server is fast, the page can still feel slow if media delivery is heavy.",
+      "explanation": "This connects backend CMS work to frontend experience."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What are client libraries in AEM?",
+      "answer": "Client libraries, often called clientlibs, are AEM's way of managing frontend assets such as CSS and JavaScript. They help organize, include, and optimize assets for delivery.",
+      "explanation": "This question is common because frontend payload is a major part of performance."
+    },
+    {
+      "difficulty": "Beginner",
+      "kind": "Concept",
+      "question": "What is lazy loading and why is it useful?",
+      "answer": "Lazy loading delays loading of off-screen resources such as images until they are needed. This reduces initial page weight and can improve perceived load speed.",
+      "explanation": "This is a straightforward performance question with strong frontend relevance."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "Why can repository queries become a performance problem?",
+      "answer": "Broad or badly structured queries can scan too much content and increase response time, especially under load. Queries need to be selective and supported by the right indexing strategy.",
+      "explanation": "Interviewers often ask this to see whether you understand backend bottlenecks."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "How do client libraries affect performance if they are not managed well?",
+      "answer": "If client libraries are too large or loaded on pages that do not need them, they increase network cost and delay rendering. Grouping assets carelessly can make the whole site heavier than necessary.",
+      "explanation": "This question checks whether you think about frontend optimization practically."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "What is the relationship between performance and component design?",
+      "answer": "Poorly designed components may perform repeated repository reads, call external services during rendering, or generate heavy markup and scripts. Good component design reduces per-request work and keeps output efficient.",
+      "explanation": "This is important because AEM performance problems often start in component logic."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "Why should performance be measured instead of guessed?",
+      "answer": "Because many different layers can cause slowness, and assumptions often lead teams to optimize the wrong part of the system. Measurement helps identify the actual bottleneck before time is wasted.",
+      "explanation": "Senior interviewers like answers that show disciplined troubleshooting."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Concept",
+      "question": "How can browser performance and backend performance differ on the same page?",
+      "answer": "A page may render quickly on the server but still feel slow in the browser because of large assets, blocking scripts, or too much client-side work. Good AEM performance requires both server and frontend efficiency.",
+      "explanation": "This shows that you understand end-to-end performance, not only backend timing."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "Why are Oak indexes important for AEM performance?",
+      "answer": "Oak indexes help the repository find content efficiently during queries. Without suitable indexes, complex searches can become slow and expensive as content volume grows.",
+      "explanation": "This is a common advanced question for performance-minded AEM developers."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Concept",
+      "question": "What makes performance tuning risky in a large AEM program?",
+      "answer": "Changes that improve one layer can hurt another layer if they are not tested carefully, such as over-caching dynamic content or combining frontend bundles too aggressively. Performance tuning should balance speed, correctness, and maintainability.",
+      "explanation": "A senior answer shows tradeoff awareness, not just optimization enthusiasm."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "A page is slow only on first load but fast after refresh. What does that suggest?",
+      "answer": "That often suggests caching is helping repeated requests, but the first render is still expensive or assets are still heavy on cold load. I would review initial server rendering, cache warm-up, and frontend payload behavior.",
+      "explanation": "This is a realistic troubleshooting pattern in AEM environments."
+    },
+    {
+      "difficulty": "Intermediate",
+      "kind": "Scenario",
+      "question": "A search results page becomes slow as content volume grows. What would you investigate?",
+      "answer": "I would examine query structure, available indexes, result processing logic, and whether unnecessary fields or rendering work are being done for each result. I would also measure where most of the time is spent before redesigning.",
+      "explanation": "This is a classic AEM performance scenario involving repository queries."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "A homepage scores poorly because of frontend weight even though server response time is acceptable. What would you change first?",
+      "answer": "I would review image optimization, client library size, script loading strategy, and whether noncritical assets can be delayed or removed. If the backend is already healthy, the fastest gains may come from reducing browser workload.",
+      "explanation": "This answer shows balanced frontend and backend judgment."
+    },
+    {
+      "difficulty": "Advanced",
+      "kind": "Scenario",
+      "question": "Users report slow performance during campaign launches with high traffic. How would you respond?",
+      "answer": "I would review cache hit ratio, publish load, expensive uncached requests, asset delivery patterns, and any external dependencies involved in page rendering. I would then address the highest-volume bottlenecks first.",
+      "explanation": "This tests whether you can think about performance under real production pressure."
+    }
+  ],
+  "debuggingScenarios": [
+    {
+      "title": "Page is slow only on publish or only under load",
+      "symptom": "Local or author testing looks acceptable, but production timings degrade badly once real traffic arrives.",
+      "checks": [
+        "Check whether Dispatcher or CDN cache hit rate is lower than expected for the page.",
+        "Profile expensive component rendering paths and repeated repository lookups.",
+        "Compare traffic patterns and integrations between environments rather than assuming the issue is generic."
+      ],
+      "resolution": "Production-only performance issues often come from cacheability, integration latency, or content volume differences, not from one isolated code path."
+    },
+    {
+      "title": "Repository query becomes a bottleneck",
+      "symptom": "A component or service gets slower as content grows, especially on pages that list or search content.",
+      "checks": [
+        "Inspect the query design and confirm the search root and predicates are selective enough.",
+        "Review explain plans or index support rather than guessing based on code alone.",
+        "Check whether the same query runs repeatedly during one render and can be reduced or cached."
+      ],
+      "resolution": "Senior AEM debugging usually includes query analysis, because repository size changes what looked acceptable in development."
+    },
+    {
+      "title": "Good server response but weak Core Web Vitals",
+      "symptom": "TTFB looks fine, yet the page still feels heavy or unstable in the browser.",
+      "checks": [
+        "Audit image sizes, loading priority, and whether off-screen media is deferred appropriately.",
+        "Review client library payload, blocking scripts, and unused categories loaded on the page.",
+        "Check layout shifts caused by missing dimensions or author-configurable content blocks."
+      ],
+      "resolution": "When the backend is healthy, the next fix is often in frontend payload discipline rather than in AEM rendering itself."
+    }
+  ],
+  "commonMistakes": [
+    {
+      "title": "Running repository lookups inside loops",
+      "mistake": "A component makes repeated path or query calls for every list item during rendering.",
+      "impact": "Pages become slower as content volume grows and debugging becomes noisy because the output still looks correct.",
+      "betterApproach": "Collect data once, reuse it, and pay attention to the cost of each component render path."
+    },
+    {
+      "title": "Assuming caching will rescue every expensive page",
+      "mistake": "Pages are built with dynamic or personalized behavior that makes caching weak, but performance planning still assumes high cache efficiency.",
+      "impact": "Traffic spikes expose the real cost of server-side rendering and integration calls.",
+      "betterApproach": "Design pages with cacheability in mind and isolate genuinely dynamic sections when possible."
+    },
+    {
+      "title": "Optimizing only the backend",
+      "mistake": "Teams reduce server render time but leave huge images, bulky client libraries, and render-blocking assets untouched.",
+      "impact": "Users still experience a slow page even though backend dashboards look improved.",
+      "betterApproach": "Measure full-page experience. In AEM, backend and frontend performance work usually need to move together."
+    }
+  ]
+}
